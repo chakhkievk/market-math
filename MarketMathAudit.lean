@@ -2,6 +2,7 @@ import MarketMath.Examples.MinimumQuantity
 import MarketMath.Examples.Core
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
 import MarketMath.Examples.NasdaqRefinement
+import MarketMath.Examples.NasdaqVenue
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -412,3 +413,17 @@ import MarketMath.Examples.NasdaqRefinement
 #print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.venue_respects_projection
 #print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.nasdaq_supply_conserved
 #print axioms MarketMath.Examples.NasdaqRefinement.nasdaq_trade_is_possible
+
+-- Nasdaq continuous venue: observed book, LULD and circuit-breaker evidence
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.continuous_respects_projection
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.continuous_trade_is_observed_book_step
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.trade_conditions
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.continuous_trade_clears_luld
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.continuous_trade_allowed_by_controls
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.continuous_trade_within_bands_or_exempt
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.no_trade_after_new_market_halt
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.universal_quiescent_implies_venue_quiescent
+#print axioms MarketMath.Nasdaq.Equity4.CoreVenue.halted_market_is_venue_quiescent
+#print axioms MarketMath.Examples.NasdaqVenue.nasdaq_continuous_trade_is_possible
+#print axioms MarketMath.Examples.NasdaqVenue.crossed_book_not_universally_quiescent
+#print axioms MarketMath.Examples.NasdaqVenue.crossed_book_quiescent_on_halted_venue

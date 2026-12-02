@@ -224,7 +224,7 @@ theorem nasdaq_supply_conserved
     {extra : State (Sigma OrderId) Holder Asset K → Core.Event (Sigma OrderId) Holder Asset K →
       State (Sigma OrderId) Holder Asset K → Prop}
     {before after : State (Sigma OrderId) Holder Asset K}
-    {labels : List (Core.Event (Sigma OrderId) Holder Asset K × PUnit)}
+    {labels : List (Core.Event (Sigma OrderId) Holder Asset K × Unit)}
     (history : (venue extra).system.Executes before labels after)
     (noFlows : ∀ label ∈ labels, label.1.externalSupply = 0) :
     Positions.supply after.ledger = Positions.supply before.ledger :=

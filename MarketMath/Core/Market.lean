@@ -109,10 +109,10 @@ def Active (state : State Id Holder Asset K) (id : Id) : Prop :=
 end State
 
 /-- The universal market as an open system. Inputs are events; there is no separate
-output, so the output type is `PUnit`. -/
+output, so the output type is `Unit`. -/
 def universal (Id : Type d) (Holder : Type h) (Asset : Type a) (K : Type k)
     [DecidableEq Id] [DecidableEq Asset] [CommRing K] [PartialOrder K] :
-    OpenSystem (State Id Holder Asset K) (Event Id Holder Asset K) PUnit where
+    OpenSystem (State Id Holder Asset K) (Event Id Holder Asset K) Unit where
   step before event _ after := before.Step event after
 
 /-- A venue is a rulebook: a further condition on each universal step. -/
@@ -126,12 +126,12 @@ variable {Id : Type d} {Holder : Type h} {Asset : Type a} {K : Type k}
 variable [DecidableEq Id] [DecidableEq Asset] [CommRing K] [PartialOrder K]
 
 def system (venue : Venue Id Holder Asset K) :
-    OpenSystem (State Id Holder Asset K) (Event Id Holder Asset K) PUnit :=
+    OpenSystem (State Id Holder Asset K) (Event Id Holder Asset K) Unit :=
   (universal Id Holder Asset K).restrict fun before event _ after => venue.rule before event after
 
 /-- Every venue history is a history of the universal market. -/
 theorem history_is_universal (venue : Venue Id Holder Asset K)
-    {before after : State Id Holder Asset K} {labels : List (Event Id Holder Asset K × PUnit)}
+    {before after : State Id Holder Asset K} {labels : List (Event Id Holder Asset K × Unit)}
     (history : venue.system.Executes before labels after) :
     (universal Id Holder Asset K).Executes before labels after :=
   OpenSystem.restrict_preserves_labelled_history _ _ history
@@ -165,7 +165,7 @@ theorem supply_step {before after : State Id Holder Asset K} {event : Event Id H
 
 /-- Along any finite history, supply changes by exactly the sum of external flows. -/
 theorem supply_history {before after : State Id Holder Asset K}
-    {labels : List (Event Id Holder Asset K × PUnit)}
+    {labels : List (Event Id Holder Asset K × Unit)}
     (history : (universal Id Holder Asset K).Executes before labels after) :
     Positions.supply after.ledger =
       Positions.supply before.ledger + (labels.map fun label => label.1.externalSupply).sum := by
@@ -176,7 +176,7 @@ theorem supply_history {before after : State Id Holder Asset K}
 
 /-- Conservation on any venue: with no external flows, no asset is created or destroyed. -/
 theorem venue_supply_conserved (venue : Venue Id Holder Asset K)
-    {before after : State Id Holder Asset K} {labels : List (Event Id Holder Asset K × PUnit)}
+    {before after : State Id Holder Asset K} {labels : List (Event Id Holder Asset K × Unit)}
     (history : venue.system.Executes before labels after)
     (noFlows : ∀ label ∈ labels, label.1.externalSupply = 0) :
     Positions.supply after.ledger = Positions.supply before.ledger := by

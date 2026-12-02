@@ -25,7 +25,7 @@ def book : S :=
 def noExtra : S → Core.Event Ids ℕ ℕ ℚ → S → Prop := fun _ _ _ => True
 
 theorem nasdaq_trade_is_possible :
-    ∃ next, (venue noExtra).system.step book (.trade ⟨(), 0⟩ ⟨(), 1⟩ (19 / 2) 3) PUnit.unit next := by
+    ∃ next, (venue noExtra).system.step book (.trade ⟨(), 0⟩ ⟨(), 1⟩ (19 / 2) 3) () next := by
   refine ⟨_, ⟨by simp [book], by simp [book], by decide, ?_, rfl⟩,
     ⟨(), 0, 1, rfl, rfl⟩, trivial⟩
   refine ⟨⟨rfl, rfl, rfl, rfl⟩, by norm_num [State.tradeOf], ?_, ?_, ?_, ?_⟩ <;>
