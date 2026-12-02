@@ -1,0 +1,669 @@
+{
+  "reviewedOn": "2026-12-02",
+  "documents": [
+    {
+      "id": "nasdaq-equity-4",
+      "publisher": "The Nasdaq Stock Market LLC",
+      "title": "Equity 4 — Equity Trading Rules",
+      "url": "https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/nasdaq-equity-4",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "4757 revision operative 2026-11-21; 4702(b)(6) used as supporting context; 4758 uses SR-NASDAQ-2026-078."
+    },
+    {
+      "id": "nasdaq-equity-1",
+      "publisher": "The Nasdaq Stock Market LLC",
+      "title": "Equity 1 — Equity Definitions",
+      "url": "https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/nasdaq-equity-1",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Live consolidation reviewed for §1(a); prerequisite version history not fully reconciled"
+    },
+    {
+      "id": "nasdaq-equity-7",
+      "publisher": "The Nasdaq Stock Market LLC",
+      "title": "Equity 7 — Pricing Schedule",
+      "url": "https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/nasdaq-equity-7",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Section 118(e)(1) inspected for Opening Cross fee thresholds and rates."
+    },
+    {
+      "id": "nasdaq-2026-092-notice",
+      "publisher": "SEC",
+      "title": "Release 34-106807 — SR-NASDAQ-2026-092",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-106807.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Filed 2026-10-22; SEC issued 2026-11-03; statutory effectiveness and 30-day operative deferral in Part III"
+    },
+    {
+      "id": "nasdaq-2026-092-ex5",
+      "publisher": "The Nasdaq Stock Market LLC via SEC",
+      "title": "SR-NASDAQ-2026-092, Exhibit 5",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-106807-ex5.pdf#page=12",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Pages 23 and 28 show supplemental-order context and 4757(a)(1)–(3) unchanged; Rule 4757 rulebook note gives operative date"
+    },
+    {
+      "id": "nasdaq-2022-056-ex5",
+      "publisher": "The Nasdaq Stock Market LLC via SEC",
+      "title": "SR-NASDAQ-2022-056, Exhibit 5",
+      "url": "https://www.sec.gov/file/exhibit-5-4779",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Pages 20–21 attest wording; Nasdaq annotation records 2022-12-12 operative date for that earlier amendment"
+    },
+    {
+      "id": "nasdaq-ouch",
+      "publisher": "Nasdaq Trader",
+      "title": "OUCH",
+      "url": "https://www.nasdaqtrader.com/Trader.aspx?id=OUCH",
+      "review": "discovery",
+      "versionEvidence": "Portal lists versions; deployment dates and session variants pending"
+    },
+    {
+      "id": "nasdaq-itch5",
+      "publisher": "Nasdaq Trader",
+      "title": "Nasdaq TotalView-ITCH 5.0 Specification",
+      "url": "https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification.pdf",
+      "review": "Architecture, field types, §§1.2.1–2, 1.2.5 and 1.3–1.5",
+      "versionEvidence": "Primary PDF for the 5.0 layout used here, with latest listed Appendix A revision April 28, 2023."
+    },
+    {
+      "id": "sec-nms",
+      "publisher": "SEC",
+      "title": "Regulation NMS adopting release 34-52196",
+      "url": "https://www.sec.gov/rules-regulations/2005/06/regulation-nms",
+      "review": "discovery",
+      "versionEvidence": "2005 historical adopting release; subsequent amendments and relief must be reconciled"
+    },
+    {
+      "id": "us-sho",
+      "publisher": "Office of the Federal Register and GovInfo",
+      "title": "17 CFR Part 242 — Regulation SHO",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-242/subject-group-ECFR1607681c7b4f78d",
+      "review": "discovery",
+      "versionEvidence": "Use point-in-time edition when promoting provisions"
+    },
+    {
+      "id": "sec-market-access",
+      "publisher": "SEC",
+      "title": "Risk Management Controls for Brokers or Dealers with Market Access, Release 34-63241",
+      "url": "https://www.sec.gov/files/rules/final/2010/34-63241.pdf",
+      "review": "discovery",
+      "versionEvidence": "Adopting release for 17 CFR 240.15c3-5. Subsequent text and relief pending"
+    },
+    {
+      "id": "sec-settlement",
+      "publisher": "SEC",
+      "title": "Shortening the Securities Transaction Settlement Cycle, Release 34-96930",
+      "url": "https://www.sec.gov/rule-release/34-96930",
+      "review": "discovery",
+      "versionEvidence": "Effective 2023-05-05; general compliance date 2024-05-28 subject to adopting release details"
+    },
+    {
+      "id": "finra",
+      "publisher": "FINRA",
+      "title": "FINRA Rules",
+      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules",
+      "review": "discovery",
+      "versionEvidence": "Find applicable member, margin, reporting and surveillance provisions and their amendments"
+    },
+    {
+      "id": "dtcc",
+      "publisher": "DTCC",
+      "title": "Bylaws, Rules & Procedures",
+      "url": "https://www.dtcc.com/legal/rules-and-procedures",
+      "review": "discovery",
+      "versionEvidence": "Official hub for separate DTC and NSCC materials"
+    },
+    {
+      "id": "utp",
+      "publisher": "UTP Plan",
+      "title": "UTP Plan Technical",
+      "url": "https://www.utpplan.com/technical",
+      "review": "discovery",
+      "versionEvidence": "Point-in-time SIP protocol and revisions pending"
+    },
+    {
+      "id": "cta",
+      "publisher": "Consolidated Tape Association",
+      "title": "CTA Overview",
+      "url": "https://www.ctaplan.com/index",
+      "review": "discovery",
+      "versionEvidence": "Point-in-time CTA and CQ specifications and CT Plan transition pending"
+    },
+    {
+      "id": "luld",
+      "publisher": "LULD Operating Committee",
+      "title": "Limit Up Limit Down Plan",
+      "url": "https://www.luldplan.com/",
+      "review": "discovery",
+      "versionEvidence": "Approved plan and timeline of amendments to audit"
+    },
+    {
+      "id": "nasdaq-aiq-2024",
+      "publisher": "SEC",
+      "title": "Release 34-101520 — SR-NASDAQ-2024-064",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2024/34-101520.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Nasdaq annotates Rule 4757 as operative July 31, 2025."
+    },
+    {
+      "id": "nasdaq-aiq-2026",
+      "publisher": "SEC",
+      "title": "Release 34-105129 — SR-NASDAQ-2026-023",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-105129.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Rule revision operative April 29, 2026. FLITE was available; FIX availability required operational notice."
+    },
+    {
+      "id": "nasdaq-aiq-eta",
+      "publisher": "Nasdaq Trader",
+      "title": "Equity Trader Alert 2026-45 — Order-by-Order Self Match Prevention",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-45",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Announced Nasdaq rollout September 16, 2026. Portal's August protocol list predates November CORE FIX removal."
+    },
+    {
+      "id": "nasdaq-lop-eta",
+      "publisher": "Nasdaq Trader",
+      "title": "Equity Trader Alert 2016-187 — Updated Timing for Limit Order Protection",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2016-187",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Historical implementation evidence for arithmetic and reference side. Current exceptions taken from Equity 4."
+    },
+    {
+      "id": "nasdaq-night-approval",
+      "publisher": "SEC",
+      "title": "Release 34-105199 — Nasdaq 23/5 Approval Order",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-105199.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Approved April 10, 2026. Approval and operational start are tracked separately."
+    },
+    {
+      "id": "nasdaq-token-approval",
+      "publisher": "SEC",
+      "title": "Release 34-105047 — SR-NASDAQ-2025-072 Tokenization Approval",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-105047.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Approved March 18, 2026. DTC and venue operational eligibility require separate evidence."
+    },
+    {
+      "id": "nms-cfr-2025",
+      "publisher": "Office of the Federal Register and GovInfo",
+      "title": "Code of Federal Regulations, 2025 Annual Edition, 17 CFR Part 242",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol5/xhtml/CFR-2025-title17-vol5-part242.html",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "2025-04-01 annual edition. Selected provisions of 600(b), including (47), and 611 consulted."
+    },
+    {
+      "id": "nms-611-2026-notice",
+      "publisher": "SEC and Federal Register",
+      "title": "2026 information collection notice for Rule 611",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-23/pdf/2026-14930.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "July 23, 2026 notice corroborates current rule and intermarket scope; not a new adopting rule."
+    },
+    {
+      "id": "nms-rescission-proposal",
+      "publisher": "SEC and Federal Register",
+      "title": "The Trade-Through Rule and Locked and Crossed Markets Provisions of Regulation NMS",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-06-17/html/2026-12163.htm",
+      "review": "discovery",
+      "versionEvidence": "June 17, 2026 proposed rescission, kept as proposal evidence."
+    },
+    {
+      "id": "nasdaq-night-eta-72",
+      "publisher": "Nasdaq Trader",
+      "title": "Equity Trader Alert 2026-72 — Global Trading Hours Schedule",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-72",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "November 20 notice: announces December 6 production start; 03:55 ET close subject to revision."
+    },
+    {
+      "id": "nasdaq-corporate-halts-2026",
+      "publisher": "SEC",
+      "title": "Release 34-106976 — SR-NASDAQ-2026-100",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-106976.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "November 16 filing, operative December 6, 2026; supersedes SR-NASDAQ-2026-057."
+    },
+    {
+      "id": "nasdaq-feed-2026-067",
+      "publisher": "SEC",
+      "title": "Release 34-106169 — SR-NASDAQ-2026-067",
+      "url": "https://www.sec.gov/rules-regulations/self-regulatory-organization-rulemaking/sr-nasdaq-2026-067",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Day and Night Session feed differences; segregate approved text from the operational launch."
+    },
+    {
+      "id": "nasdaq-feed-2026-028",
+      "publisher": "SEC",
+      "title": "Release 34-105256 — SR-NASDAQ-2026-028",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-105256.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Rule 4759 table amendment operative May 6, 2026."
+    },
+    {
+      "id": "nasdaq-equity-corrections-054",
+      "publisher": "SEC",
+      "title": "Release 34-105728 — SR-NASDAQ-2026-054",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-105728.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Equity 4 technical corrections; Nasdaq marks the Rule 4763 revision operative July 10, 2026."
+    },
+    {
+      "id": "federal-settlement-15c6-1",
+      "publisher": "Office of the Federal Register and GovInfo",
+      "title": "17 CFR 240.15c6-1, 2025 annual edition",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol4/xhtml/CFR-2025-title17-vol4-sec240-15c6-1.html",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Effective May 5, 2023; principal T+1 compliance date May 28, 2024."
+    },
+    {
+      "id": "federal-settlement-15c6-2",
+      "publisher": "Office of the Federal Register and GovInfo",
+      "title": "17 CFR 240.15c6-2, 2025 annual edition",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol4/xhtml/CFR-2025-title17-vol4-sec240-15c6-2.html",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Effective May 5, 2023; compliance May 28, 2024."
+    },
+    {
+      "id": "federal-settlement-guidance",
+      "publisher": "SEC Division of Trading and Markets",
+      "title": "Shortening the Securities Transaction Settlement Cycle — staff FAQ",
+      "url": "https://www.sec.gov/exams/educationhelpguidesfaqs/t1-faq",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Staff guidance on explicit extension, exemptions, and covered same-day workflows."
+    },
+    {
+      "id": "nasdaq-anonymity-2020",
+      "publisher": "Nasdaq via SEC",
+      "title": "SR-NASDAQ-2020-079 Exhibit 5a, Equity 4",
+      "url": "https://www.sec.gov/rules/sro/nasdaq/2020/34-90577-ex5a.pdf#page=164",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Rule 4760 was republished; Nasdaq's amendment note identifies November 23, 2020."
+    },
+    {
+      "id": "nasdaq-issuer-2025-105",
+      "publisher": "Nasdaq via SEC",
+      "title": "SR-NASDAQ-2025-105 Exhibit 5",
+      "url": "https://www.sec.gov/file/34-104442-ex5#page=5",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "References the removed good-till-cancelled repricing exception. Rulebook marks revision operative January 11, 2026."
+    },
+    {
+      "id": "nscc-rules-2026-11-23",
+      "publisher": "NSCC",
+      "title": "NSCC Rules & Procedures as of November 23, 2026",
+      "url": "https://files.dtcc.com/download/assets/nscc_rules.pdf/85bda02a369211f0a3ae820bd5ac0897",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Dated NSCC edition, Rule 11, Rule 12 §4, Procedure VII, and Addendum K consulted."
+    },
+    {
+      "id": "sec-nscc-fails-2025",
+      "publisher": "SEC",
+      "title": "Release 34-104270 — SR-NSCC-2025-013",
+      "url": "https://www.sec.gov/files/rules/sro/nscc/2025/34-104270.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "November 25, 2025 approval; describes the CNS netting of prior fails with eligible settling trades."
+    },
+    {
+      "id": "nasdaq-routing-2026-078",
+      "publisher": "SEC and Federal Register",
+      "title": "Release 34-106556 — SR-NASDAQ-2026-078",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-05/html/2026-20303.htm",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Nasdaq Texas conforming revision. The SEC waived the operative delay, making the revision operative upon filing on 2026-09-18."
+    },
+    {
+      "id": "market-access-cfr-2025",
+      "publisher": "Office of the Federal Register and GovInfo",
+      "title": "Code of Federal Regulations, 2025 Annual Edition, 17 CFR 240.15c3-5",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol4/xhtml/CFR-2025-title17-vol4-sec240-15c3-5.html",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "2025-04-01 annual edition. Paragraphs (a)–(f) consulted for the NMS stock context."
+    },
+    {
+      "id": "nms-cfr-2024",
+      "publisher": "Office of the Federal Register and GovInfo",
+      "title": "Code of Federal Regulations, 2024 Annual Edition, 17 CFR Part 242",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title17-vol5/xhtml/CFR-2024-title17-vol5-part242.html",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "2024-04-01 annual edition supplying pre-amendment Rules 610(c) and 612."
+    },
+    {
+      "id": "nms-2024-tick-adoption",
+      "publisher": "SEC",
+      "title": "Release 34-101070 — Minimum Pricing Increments, Access Fees, and Transparency of Better Priced Orders",
+      "url": "https://www.sec.gov/files/rules/final/2024/34-101070.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Amendments effective December 9, 2024. Implementation dates in Section VI were subject to later relief."
+    },
+    {
+      "id": "nms-2025-tick-relief",
+      "publisher": "SEC",
+      "title": "Release 34-104172 — Temporary Exemptive Relief",
+      "url": "https://www.sec.gov/files/rules/exorders/2025/34-104172.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "October 31, 2025 order set separate temporary relief end dates for fee determinability and the new tick/fee caps."
+    },
+    {
+      "id": "nms-2026-tick-relief",
+      "publisher": "SEC and Federal Register",
+      "title": "Release 34-105656 — Additional Temporary Exemptive Relief",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-06-15/html/2026-11997.htm",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "June 11, 2026 order for amended 600(b)(89)(i)(F), 610(c) and 612 through the first business-day boundary of November 2027."
+    },
+    {
+      "id": "nasdaq-listing-5000",
+      "publisher": "The Nasdaq Stock Market LLC",
+      "title": "NASDAQ Listing Rules, 5000 Series",
+      "url": "https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/nasdaq-5000-series",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Rule 5005(a)(40) incorporates 600(b)(93) and requires semiannual publication."
+    },
+    {
+      "id": "nasdaq-round-lot-2025-101",
+      "publisher": "SEC and Federal Register",
+      "title": "SR-NASDAQ-2025-101 — Round Lot and Normal Unit of Trading",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-30/html/2025-23930.htm",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Filed December 11, 2025 and operative upon filing under the SEC waiver."
+    },
+    {
+      "id": "nasdaq-round-lot-eta",
+      "publisher": "Nasdaq Trader",
+      "title": "Equity Trader Alert 2025-76 — Nasdaq Reporting Updates for SEC Round Lot Changes",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2025-76",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Scheduled initial operation November 3, 2025 and semiannual listing-market publication."
+    },
+    {
+      "id": "nasdaq-fee-2026-007",
+      "publisher": "SEC",
+      "title": "Release 34-104785 — SR-NASDAQ-2026-007",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-104785.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Filed and effective January 30, 2026. Operative February 2, 2026. Opening Cross threshold calculation illustrated."
+    },
+    {
+      "id": "nasdaq-halts-2026-064",
+      "publisher": "SEC",
+      "title": "Release 34-106139 — SR-NASDAQ-2026-064",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-106139.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Nasdaq annotates the reorganized halt-rule cross references as operative August 14, 2026."
+    },
+    {
+      "id": "nasdaq-etp-twam-2019-example",
+      "publisher": "SEC",
+      "title": "Release 34-86705 — SR-NASDAQ-2019-057, T-WAM calculation",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2019/34-86705.pdf#page=5",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Historical proposal example verifies the second-by-second arithmetic; the active rule uses the current consolidation."
+    },
+    {
+      "id": "nasdaq-etp-twam-2025-047",
+      "publisher": "SEC",
+      "title": "Release 34-103341 — SR-NASDAQ-2025-047",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2025/34-103341.pdf",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Sub-round-lot Closing Cross amendment. Filed and legally operative June 24, 2025 under the SEC waiver."
+    },
+    {
+      "id": "nasdaq-etp-twam-eta-43",
+      "publisher": "Nasdaq Trader",
+      "title": "Equity Trader Alert 2025-43 — Enhanced Closing Price",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2025-43",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Announces operational July 16, 2025 introduction of the revised ETP fallback."
+    },
+    {
+      "id": "nasdaq-cross-benchmark-eta",
+      "publisher": "Nasdaq Trader",
+      "title": "Equity Trader Alert 2022-63 — Cross Thresholds",
+      "url": "https://classic.nasdaqtrader.com/TraderNews.aspx?id=ETA2022-63",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Historical threshold-configuration evidence. A concrete day requires its operative configuration."
+    },
+    {
+      "id": "nasdaq-halt-hybrid-2024-065",
+      "publisher": "SEC",
+      "title": "SR-NASDAQ-2024-065 — Halt Cross Price Protections",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2024/34-101620-ex5.pdf#page=12",
+      "review": "selected clauses and cross-references",
+      "versionEvidence": "Historical Exhibit 5 for Rule 4755 and related Cross changes. Nasdaq consolidation records July 14, 2025 operation."
+    },
+    {
+      "id": "luld-consolidated-27",
+      "publisher": "LULD Plan Participants",
+      "title": "LULD Plan consolidated text, Amendment 27",
+      "url": "https://cdn.luldplan.com/plan-amendments/LULD_Overnight_Amendment_Final.pdf",
+      "review": "selected regular-hours clauses and version corroboration",
+      "versionEvidence": "Sections VI(B) and VII contain the regular-hours text used by the December 2, 2026 projection. The source also contains overnight provisions that have a separate implementation schedule."
+    },
+    {
+      "id": "luld-approval-27",
+      "publisher": "SEC",
+      "title": "Release 34-106042, LULD Plan Amendment 27 approval",
+      "url": "https://www.sec.gov/files/rules/sro/nms/2026/34-106042.pdf",
+      "review": "selected regular-hours clauses and version corroboration",
+      "versionEvidence": "Commission dated August 5, 2026. The approval establishes phased overnight protections."
+    },
+    {
+      "id": "nasdaq-halt-hybrid-2025-approval",
+      "publisher": "SEC",
+      "title": "Release 34-102336, SR-NASDAQ-2024-065 approval",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-02-10/html/2025-02386.htm",
+      "review": "Hybrid Closing Cross and LULD order-priority changes",
+      "versionEvidence": "Approved February 4, 2025. Nasdaq records July 14, 2025 operation of the Hybrid Closing Cross enactment; the August 14, 2026 reorganization changes the halt-rule cross references."
+    },
+    {
+      "id": "nasdaq-halt-collar-dtn-2025-16",
+      "publisher": "Nasdaq Trader",
+      "title": "Data Technical News 2025-16, Halt Cross Price Protections",
+      "url": "https://beta.nasdaqtrader.com/TraderNews.aspx?id=DTN2025-16",
+      "review": "deployment and market data dissemination notice",
+      "versionEvidence": "Nasdaq announced July 14, 2025 deployment and auction-collar dissemination via TotalView ITCH."
+    },
+    {
+      "id": "nasdaq-contingency-overview-2020",
+      "publisher": "Nasdaq Trader",
+      "title": "Contingency Close Overview, December 2020",
+      "url": "https://www.nasdaqtrader.com/content/NewsAlerts/2020/ETA/Contingency_Close_Overview_Dec_2020.pdf",
+      "review": "historical implementation and publication overview",
+      "versionEvidence": "Historical operational overview corroborates the alternative market, five-minute eligible VWAP, and last-sale procedure. The operative Rule 4754 text is the authority for the inclusive 15:00 boundary."
+    },
+    {
+      "id": "luld-public-overview",
+      "publisher": "LULD Plan Participants",
+      "title": "Limit Up Limit Down public overview",
+      "url": "https://www.luldplan.com/",
+      "review": "Nearest-penny operational description and reference update",
+      "versionEvidence": "Live overview corroborates the nearest-penny convention. The Plan controls the inclusive $3 boundary."
+    },
+    {
+      "id": "nasdaq-routing-strategy-guide",
+      "publisher": "Nasdaq Trader",
+      "title": "Nasdaq routing strategies guide",
+      "url": "https://www.nasdaqtrader.com/content/ProductsServices/Trading/StrategyG.pdf",
+      "review": "DOTI/DOTZ and Directed Order descriptions",
+      "versionEvidence": "Live participant guide identifies DOTZ as the DOTI variant without the Nasdaq Texas hop."
+    },
+    {
+      "id": "nasdaq-doti-2015-031",
+      "publisher": "SEC",
+      "title": "Release 34-74644, SR-NASDAQ-2015-031",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2015/34-74644.pdf",
+      "review": "Historical name evidence for Rule 4758(a)(1)(A)(ii)(b)",
+      "versionEvidence": "2015 release footnote 9 identifies DOTZ as a system-specification name for the alternate DOTI option."
+    },
+    {
+      "id": "nasdaq-mwcb-2026-080",
+      "publisher": "SEC",
+      "title": "Release 34-106586, SR-NASDAQ-2026-080",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-08/html/2026-20605.htm",
+      "review": "Level 3 carryover rationale, date and regulatory process",
+      "versionEvidence": "Filed September 25, 2026; Nasdaq's rulebook records the amendment operative October 25, 2026."
+    },
+    {
+      "id": "nasdaq-mwcb-2026-080-ex5",
+      "publisher": "SEC",
+      "title": "Exhibit 5 to SR-NASDAQ-2026-080",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2026/34-106586-ex5.pdf",
+      "review": "Rule 4121(b)(ii) text",
+      "versionEvidence": "Applies the 04:00 or later floor on the following trading day; (b)(i) was unchanged."
+    },
+    {
+      "id": "nasdaq-mwcb-2020-012",
+      "publisher": "SEC",
+      "title": "SR-NASDAQ-2020-012, MWCB reopening and collars",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2020-03-19/pdf/2020-05752.pdf",
+      "review": "Initial period, extension and reset",
+      "versionEvidence": "The live rulebook records July 20, 2020 operation; this filing explains rounding the five-percent offset."
+    },
+    {
+      "id": "nasdaq-mwcb-2022-031",
+      "publisher": "SEC",
+      "title": "Release 34-94713, SR-NASDAQ-2022-031",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2022-04-19/pdf/2022-08284.pdf",
+      "review": "Permanent MWCB and post-event review",
+      "versionEvidence": "Filed April 12, 2022. The current text governs endpoints when a historical narrative uses shorthand."
+    },
+    {
+      "id": "nasdaq-mwcb-operational-faq",
+      "publisher": "Nasdaq Trader",
+      "title": "Market-Wide Circuit Breakers Frequently Asked Questions",
+      "url": "https://www.nasdaqtrader.com/content/MarketRegulation/MWCB_FAQ.pdf",
+      "review": "Stock handling, repeated level, Level 3 last sale and SIP resumption",
+      "versionEvidence": "February 2026 operating guidance. The reopening answer accepts 15:25 inclusive; the threshold summary on page 1 uses before 15:25. The rulebook text controls the formal boundary."
+    },
+    {
+      "id": "utp-binary-output-4-1",
+      "publisher": "Nasdaq UTP Plan",
+      "title": "UTP Data Feed Services Specification v4.1",
+      "url": "https://www.utpplan.com/DOC/UtpBinaryOutputSpec.pdf",
+      "review": "Sections 1.1–1.2, 2.4.1 and applicable code tables",
+      "versionEvidence": "September 1, 2026 documentation revision. Scope includes AC, AD, AH, AK, AP and AE payloads; the overnight AP tags describe the announced December implementation."
+    },
+    {
+      "id": "cqs-pillar-2-11b",
+      "publisher": "Securities Industry Automation Corporation",
+      "title": "CQS Pillar binary output specification v2.11b",
+      "url": "https://www.ctaplan.com/publicdocs/ctaplan/CQS_Pillar_Output_Specification.pdf",
+      "review": "§§3–4 framing, sequence and retransmission, §6.2 control markers, §6.3 and numeric field definition",
+      "versionEvidence": "January 29, 2026 current-output document, separate from the upcoming extended-hours publication."
+    },
+    {
+      "id": "nasdaq-moldudp64-1",
+      "publisher": "Nasdaq",
+      "title": "MoldUDP64 Protocol Specification v1.00",
+      "url": "https://nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/moldudp64.pdf",
+      "review": "Downstream packet header, message block, heartbeats, end markers and retransmission format",
+      "versionEvidence": "Protocol revision v1.00, including the July 7, 2009 length clarification and the August 2, 2024 formatting update."
+    },
+    {
+      "id": "sip-mwcb-handling-overview",
+      "publisher": "Securities Information Processors",
+      "title": "SIP Market-Wide Circuit Breaker Overview v3",
+      "url": "https://www.ctaplan.com/publicdocs/ctaplan/SIP_MWCB_Overview.pdf",
+      "review": "Nasdaq receives a breach from either processor; per-symbol carryover/resume procedures",
+      "versionEvidence": "September 3, 2020 operating description reconciled with Nasdaq February 2026 FAQ and operative Rule 4121."
+    },
+    {
+      "id": "nasdaq-itch5-public-historical-sample",
+      "publisher": "Nasdaq",
+      "title": "Public TotalView-ITCH BinaryFile series",
+      "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/",
+      "review": "Bounded HTTP ranges of S112825-v50.txt.gz. One H payload and the same-reference R/A/E subsequence at BinaryFile ordinals 8,779, 311,374 and 311,609",
+      "versionEvidence": "Nasdaq filename identifies November 28, 2025 and format 5.0. HTTP partial response verified December 2, 2026."
+    },
+    {
+      "id": "nasdaq-ouch5-execution-spec",
+      "publisher": "Nasdaq",
+      "title": "Nasdaq OUCH 5.0 Order Entry Specification",
+      "url": "https://www.nasdaqtrader.com/content/technicalsupport/specifications/TradingProducts/OUCH5.0.pdf",
+      "review": "Data types and channel scope; §§3.2–3.3, 3.6–3.7, 3.11 and 3.13; optional tag table",
+      "versionEvidence": "The publication is marked Updated October, 2025. Actual OUCH port rollout and session variant remain capture evidence."
+    },
+    {
+      "id": "nasdaq-2020-090-reserve-approval",
+      "publisher": "SEC",
+      "title": "Release 34-91109, Nasdaq Reserve Order approval",
+      "url": "https://www.sec.gov/rules/sro/nasdaq/2021/34-91109.pdf",
+      "review": "Parts II–III and notes 6–9, replenishment and first-display posting races",
+      "versionEvidence": "SEC approval February 11, 2021. Used with the current consolidated Rule 4703(h)."
+    },
+    {
+      "id": "nasdaq-2023-030-reserve-correction",
+      "publisher": "SEC and Nasdaq",
+      "title": "Release 34-98225, SR-NASDAQ-2023-030",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2023/34-98225.pdf",
+      "review": "Fourth Rule Change and implementation history",
+      "versionEvidence": "The live 4703 amendment annotation records March 6, 2024 as operative. The filing removes automatic exposure of the hidden balance simply below Max Floor."
+    },
+    {
+      "id": "nasdaq-eta-2025-12-reserve-replace",
+      "publisher": "Nasdaq",
+      "title": "Equity Trader Alert 2025-12, change in INET FIX reserve replace behavior",
+      "url": "https://m.nasdaqtrader.com/TraderNews.aspx?id=ETA2025-12",
+      "review": "Selected Nasdaq INET FIX add-reserve restriction and announced date",
+      "versionEvidence": "February 27, 2025 announcement schedules the change for March 25, 2025."
+    },
+    {
+      "id": "nasdaq-eta-2015-1-minimum",
+      "publisher": "Nasdaq",
+      "title": "Equity Trader Alert 2015-1, implementation of enhanced Minimum Acceptable Quantity",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2015-1",
+      "review": "Deployment date and option configurable for a market participant identifier (MPID)",
+      "versionEvidence": "January 2, 2015 reminder gives January 5 as the announced production date on The Nasdaq Stock Market."
+    },
+    {
+      "id": "nasdaq-equities-port-request-maq",
+      "publisher": "Nasdaq",
+      "title": "North American Markets Equities Port Request form",
+      "url": "https://nasdaqtrader.com/content/AdministrationSupport/AgreementsTrading/portrequest.pdf#page=2",
+      "review": "Page 2, Minimum Acceptable Quantity election by MPID",
+      "versionEvidence": "Public form marked copyright 2025 and 1135-25. Records an election field, not participant settings in force."
+    },
+    {
+      "id": "nasdaq-2014-095-minimum-notice",
+      "publisher": "SEC and Nasdaq",
+      "title": "Release 34-73266, SR-NASDAQ-2014-095",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2014/34-73266.pdf",
+      "review": "Part II.A, note 8 and printed pages 5–8",
+      "versionEvidence": "September 30, 2014 notice, published October 6. Historical worked examples and then proposed port-level configuration."
+    },
+    {
+      "id": "nasdaq-2014-095-minimum-approval",
+      "publisher": "SEC",
+      "title": "Release 34-73959, approval of Nasdaq Minimum Quantity functionality",
+      "url": "https://www.sec.gov/files/rules/sro/nasdaq/2014/34-73959.pdf",
+      "review": "Part II and notes 5–8",
+      "versionEvidence": "December 30, 2014 approval. Historical description with aggregate and per-contra entry behavior."
+    },
+    {
+      "id": "nasdaq-2019-004-midp-ex5",
+      "publisher": "SEC and Nasdaq",
+      "title": "Release 34-85113, Exhibit 5, MIDP",
+      "url": "https://www.sec.gov/rules/sro/nasdaq/2019/34-85113-ex5.pdf#page=3",
+      "review": "Historical MIDP route cancellation and preservation of the specified original threshold on a posted residual",
+      "versionEvidence": "File SR-NASDAQ-2019-004. The 2019 exhibit shows the former (xv) numbering. The current rule uses (xvi)."
+    },
+    {
+      "id": "nasdaq-eta-2024-55-trade-now-minimum",
+      "publisher": "Nasdaq",
+      "title": "Equity Trader Alert 2024-55, changes to Trade Now Functionality",
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2024-55",
+      "review": "Minimum Quantity aggregation conditional on the participant setting during Trade Now",
+      "versionEvidence": "September 5, 2024 announcement lists October 9, 2024 as the effective date for The Nasdaq Stock Market."
+    },
+    {
+      "id": "nasdaq-2024-014-trade-now",
+      "publisher": "SEC and Nasdaq",
+      "title": "Release 34-99792, SR-NASDAQ-2024-014",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-26/html/2024-06328.htm",
+      "review": "Part II.A.1, examples for aggregate and opposite-side Minimum Quantity triggering",
+      "versionEvidence": "The live rulebook lists October 7, 2024 as the rule's operative date. Nasdaq's trading alert gives a separate October 9 roll-out date for The Nasdaq Stock Market."
+    }
+  ]
+}

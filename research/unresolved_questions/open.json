@@ -1,0 +1,123 @@
+{
+  "questions": [
+    {
+      "id": "Q-SESSION-BOUNDARY",
+      "status": "ambiguous",
+      "question": "Which exact session/event boundaries apply to the Supplemental pass on early-close days and under Rule 4120?",
+      "obligation": "PO-SESSION"
+    },
+    {
+      "id": "Q-COMPARISON-SIZE",
+      "status": "blocked",
+      "question": "Which precise remaining size and which available orders enter the aggregate test when prior fills, other restrictions and routing options interact?",
+      "obligation": "PO-SUPPLEMENTAL"
+    },
+    {
+      "id": "Q-MISSING-NBBO",
+      "status": "blocked",
+      "question": "Which operational rule or message state governs missing or one-sided NBBO and stale primary feeds for the selected date?",
+      "obligation": "PO-FEEDS"
+    },
+    {
+      "id": "Q-PRIORITY-TIES",
+      "status": "undocumented",
+      "question": "The sources read so far give time priority but no full general tie algorithm for identical published timestamps. Obtain specific documentation or retain a relation.",
+      "obligation": "PO-PRIORITY"
+    },
+    {
+      "id": "Q-ARCHIVE",
+      "status": "blocked",
+      "question": "A complete authenticated point-in-time Equity 4 consolidation is not yet archived. The Nasdaq filing mirror returned HTTP 403. The SEC docket evidence and live rulebook were available.",
+      "obligation": "PO-COVERAGE"
+    },
+    {
+      "id": "Q-FIX-PORT-AIQ",
+      "status": "blocked",
+      "question": "Which operational notice confirms the FIX port-level AIQ rollout separately from the September per-order rollout?",
+      "obligation": "PO-ANTI-INTERNALIZATION"
+    },
+    {
+      "id": "UQ-ROUND-LOT-PRECISION",
+      "question": "How is the listing exchange's average closing price normalized at literal round-lot gaps?",
+      "status": "undocumented",
+      "obligation": "PO-UNITS",
+      "evidence": [
+        "US-NMS-600-B93",
+        "NQ-5005-A40"
+      ],
+      "resolution": "Find an authoritative rounding convention or use a published assignment with its own audited derivation."
+    },
+    {
+      "id": "Q-TWAM-PUBLICATION-PRECISION",
+      "status": "undocumented",
+      "question": "What precision rule maps the raw T-WAM mean to the published NOCP for each supported price regime?",
+      "obligation": "PO-CLOSING-PUB"
+    },
+    {
+      "id": "Q-LULD-STRADDLE-CLOSE-DIRECTION",
+      "status": "undocumented",
+      "question": "Which authenticated source supplies the Limit Up/Down benchmark direction and applicable band when the qualifying Nasdaq pause was declared under the discretionary straddle clause?",
+      "obligation": "PO-LULD-REGULAR-STATE"
+    },
+    {
+      "id": "Q-CONTINGENCY-VWAP-PRECISION",
+      "status": "undocumented",
+      "question": "Which operational precision and publication rule maps an exact contingency VWAP to the disseminated NOCP?",
+      "obligation": "PO-CONTINGENCY-TAPE"
+    },
+    {
+      "id": "Q-LULD-CENT-HALF-TIE",
+      "status": "undocumented",
+      "question": "Which processor conventions govern exact half-cent LULD band ties and unavailable lower boundaries?",
+      "obligation": "PO-LULD-REGULAR-STATE"
+    },
+    {
+      "id": "Q-LULD-DIRECTED-SENT-PRICE",
+      "status": "ambiguous",
+      "question": "How does actual Directed Order dispatch reconcile guide wording on entered price with the separate price-slide sentence in Rule 4120(b)(1)(C)(ii)(e)(4)?",
+      "obligation": "PO-LULD-NASDAQ-ADAPTER"
+    },
+    {
+      "id": "Q-MWCB-EXACT-BOUNDARY-COORDINATION",
+      "status": "ambiguous",
+      "question": "How do the SIPs and other SROs coordinate a crossing at the inclusive Nasdaq 15:25 or 12:25 cutoff when some participant summaries use an exclusive cutoff?",
+      "obligation": "PO-MWCB-SESSION-AND-PROCESSOR"
+    },
+    {
+      "id": "Q-MWCB-COLLAR-DUAL-DIRECTION",
+      "status": "undocumented",
+      "question": "Which operational priority resolves simultaneous valid lower-side and upper-side collar-extension criteria?",
+      "obligation": "PO-MWCB-SESSION-AND-PROCESSOR"
+    },
+    {
+      "id": "Q-MWCB-LEVEL-TWO-RESET-CLOCK",
+      "status": "undocumented",
+      "question": "How are superseded per-security collar evaluations and messages linked to a Level 2 declaration received while a Level 1 security is still in an extension?",
+      "obligation": "PO-MWCB-SESSION-AND-PROCESSOR"
+    },
+    {
+      "id": "Q-SIP-SAME-TIME-CUTOFF",
+      "status": "ambiguous",
+      "question": "What captures establish each processor's declaration and Nasdaq's receipt when published and local times straddle the venue's inclusive cutoff?",
+      "obligation": "PO-VOLATILITY-FEED-RECEPTION"
+    },
+    {
+      "id": "Q-RESERVE-REFILL-BELOW-CHOSEN",
+      "status": "ambiguous",
+      "question": "At an actual qualifying displayed execution, how does the operative System handle hidden shares below the selected refresh size, and does a further execution of an already odd-lot original portion create another request?",
+      "obligation": "PO-RESERVE-BOOK"
+    },
+    {
+      "id": "Q-MINIMUM-FIRST-BLOCKER",
+      "status": "ambiguous",
+      "question": "If the first otherwise executable contra order is too small but a deeper one qualifies, which non-IOC disposition is operative? The current mixed-size paragraph indicates cancellation and the historical proposal explicitly illustrates repricing without a prior fill.",
+      "obligation": "PO-MINIMUM-QUANTITY-OBSERVATION"
+    },
+    {
+      "id": "Q-MINIMUM-PROTOCOL-MODE",
+      "status": "undocumented",
+      "question": "Which authenticated dated MPID or port record establishes the effective mode, and how is it bound to the order's protocol minimum and the accepted entry under the applicable port configuration?",
+      "obligation": "PO-MINIMUM-QUANTITY-OBSERVATION"
+    }
+  ]
+}

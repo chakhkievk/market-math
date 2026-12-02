@@ -1,0 +1,160 @@
+{
+  "obligations": [
+    {
+      "id": "PO-UNITS",
+      "status": "open",
+      "question": "Derive exact security-indexed quantity carriers, unit comparisons and decisive normal-lot and protocol rules.",
+      "acceptance": "Derive the operative assignment from authoritative symbol publications, listing status and an aligned calendar. Establish precision of the measured closing-price average at literal threshold gaps and the applicable amendment/exemption schedule for price/ranking events. Bind unit calculations to actual protocol fields and book aggregate. Resolve special size restrictions, security identity, currencies, and non-Nasdaq quantity domains."
+    },
+    {
+      "id": "PO-DECREMENT",
+      "status": "open",
+      "question": "Construct a concrete order and event projection proving same-order and same-unit correspondence.",
+      "acceptance": "Check the boundary cases of partial/complete execution, replenishment, replace, non-executing decrements, corrections and broken trades before composing balances."
+    },
+    {
+      "id": "PO-FEEDS",
+      "status": "open",
+      "question": "Construct the price and quote adapter.",
+      "acceptance": "Pin Regulation NMS Rule 600 and applicable data-plan and execution/feed provisions, then model side absence, stale data and each version-specific source/fallback."
+    },
+    {
+      "id": "PO-SESSION",
+      "status": "open",
+      "question": "Resolve applicability of the window and session predicates.",
+      "acceptance": "Reconcile Equity 1 §1, Rule 4120, calendars, early closes, clock resolution and cross order restrictions; explicitly resolve endpoint inclusion if documented."
+    },
+    {
+      "id": "PO-SUPPLEMENTAL",
+      "status": "open",
+      "question": "Implement the Supplemental pass and prove when concrete aggregate and size match the comparisons.",
+      "acceptance": "Read 4702(b)(6), 4757(a)(1)(D), 4758 and sources describing order availability. Include all prior checks, no-route and missing quote branches, same-side price and full-execution eligibility. Connect the verified local residual disposition to live order identity, later cancellation and session-end transitions."
+    },
+    {
+      "id": "PO-PRIORITY",
+      "status": "open",
+      "question": "Define the correct partial or total priority for each phase and prove applicable uniqueness only where supported.",
+      "acceptance": "Prove extraction of the complete set of same-instrument contra interest with correct effective price, visibility, venue time, reserve portions, overrides and eligibility. Audit documented ties and special phases."
+    },
+    {
+      "id": "PO-ANTI-INTERNALIZATION",
+      "status": "open",
+      "question": "Define the full Rule 4757(a)(4) transition separately from execution decrement.",
+      "acceptance": "Connect the checked local quantity effects and incoming strategy to authorized activation, MPID/ownership/Sponsored Access, exact group scope and default precedence, timing and order age, and independent protocol revisions."
+    },
+    {
+      "id": "PO-ROUTING",
+      "status": "open",
+      "question": "Define routing interfaces, dependencies and exceptions.",
+      "acceptance": "Connect the clause predicates to end-to-end entry, local check, batch dispatch, return and posting histories. Prove reserved-lot disjointness and sum conservation for parent orders with concurrent children, exact observation and route-time quote membership, and connection to ordinary book rank, destination acknowledgements and Rule 611 exceptions. Instantiate the broker and error contracts with identities and clearing events, and cover strategy phase sequences, full-size allocations, market-access assessment adapters and operational eligibility of the DTC token instruction."
+    },
+    {
+      "id": "PO-COVERAGE",
+      "status": "open",
+      "question": "Complete source coverage and clause/version census.",
+      "acceptance": "Archive point-in-time sources. Segment each rule and every footnote and table row, reconcile dependencies and keep counts on the reviewed denominator."
+    },
+    {
+      "id": "PO-WIDER",
+      "status": "open",
+      "question": "Extend systematic clause census to remaining sectors of the US equity ecosystem.",
+      "acceptance": "Research additional primary documents for clearing, settlement, corporate actions, participant roles, instrument lifecycle, financing, reporting, and venue/infrastructure interfaces."
+    },
+    {
+      "id": "PO-FEED-ADAPTERS",
+      "status": "open",
+      "question": "Which venue quote, source, phase and effective time determine each selected input?",
+      "acceptance": "Pin operational session readiness, exact configured lag evidence and recovery, tape grouping, eligible-center membership, normalized venue-best reports, collector receive order and quote loss states. Prove the source, price, security and time correspondences for each book consumer."
+    },
+    {
+      "id": "PO-SHORT-STATE",
+      "status": "open",
+      "question": "Construct the actual Rule 4763 and Regulation SHO inputs from session and order histories.",
+      "acceptance": "Prove listing-market trigger and SIP messaging, operative period and early corrections, price increments, applicable initial display and sale mark, federal exemption evidence, non-display upward repricing, and IOC/ISO, auction and limit-band interactions."
+    },
+    {
+      "id": "PO-SETTLEMENT-OPS",
+      "status": "open",
+      "question": "What evidence links matched trades to the actual NSCC/DTC and regulatory processes?",
+      "acceptance": "Map legal role and transaction identity, cash delivery and clearing state, calendar, authority, effective exemption orders, contract terms, affirmation, netting, guarantees, novation, fails and notices."
+    },
+    {
+      "id": "PO-ISSUER-OPS",
+      "status": "open",
+      "question": "Construct the authoritative issue-level ex-date and cancellation event.",
+      "acceptance": "Bind eligibility, open residence, qualifying action and the exact opening boundary to issuer, exchange and SIP records. Separate ex-date order cancellation from corporate-action regulatory halts."
+    },
+    {
+      "id": "PO-EXEC-FEES",
+      "status": "open",
+      "question": "Construct execution-time rate, tier, settlement and fee ledger evidence.",
+      "acceptance": "Enumerate venue fees and rebates by actor and quotation class, establish applicable releases/exemptions, derive average and prior-day balances from actual trades, and prove source-backed cash and invoice agreement."
+    },
+    {
+      "id": "PO-AUCTION-ADAPTERS",
+      "status": "open",
+      "question": "Derive the cross input and allocation evidence from a venue history.",
+      "acceptance": "Prove complete candidate-price, entered residual and order-portion extraction; bind eligibility, phase, counterparty restrictions, comparative priority and source references. Derive complete late-LOC classifications, participant instructions, NOII/EOII source and sequence, closing imbalance fallback, cancellation scope and regular-hours, after-hours and ETC successor events from the same clock, order and publication state."
+    },
+    {
+      "id": "PO-CLOSING-PUB",
+      "status": "open",
+      "question": "Derive official close publications from execution, listing status and SIP input.",
+      "acceptance": "Pin rounding, early-close windows, latest sale and T-WAM recovery, exact ETP classes and processing timestamps. Bind the operative lot, matched cross quantity, ETP official close, CLS correction and message outcomes."
+    },
+    {
+      "id": "PO-ETC",
+      "status": "open",
+      "question": "Build the Extended Trading Close matching and correction history.",
+      "acceptance": "Prove ETC and eligible LOC entry, time priority, instrument and time boundaries, observed suspension and resumption, no-cross/contingency controls, and cancellation of residuals or nullified trades."
+    },
+    {
+      "id": "PO-LULD-REGULAR-STATE",
+      "status": "open",
+      "question": "Derive the national LULD regular-hours state from the ordered consolidated stream and exchange actions.",
+      "acceptance": "Derive complete eligible sale windows, listing basis and daily tier including leveraged securities, exact processor rounding and absent-side conventions, special opening/reopening references, failure expansion and closing-band precedence. Derive quote classification, freeze and recalculation, clearance, declarations, notifications, resume and systems failure from the same SIP and exchange history. Resolve special-close straddle direction and band provenance."
+    },
+    {
+      "id": "PO-CONTINGENCY-TAPE",
+      "status": "open",
+      "question": "Construct the authorized Nasdaq contingency close from live exchange and consolidated tape records.",
+      "acceptance": "Derive scope and announcement provenance, regular-session sale-eligibility, stable trade identity, correction and break ordering, normalized completeness at processing, latest eligible sale ordering, alternate exchange and prior close provenance, and official publication and rounding."
+    },
+    {
+      "id": "PO-LULD-NASDAQ-ADAPTER",
+      "status": "open",
+      "question": "Derive the Rule 4120 observations at execution, display, repricing, cancellation and send time.",
+      "acceptance": "Prove applicability, source precedence, timely band/pause state, purpose of each constrained execution, exact order and reserve attributes, lifecycle, original limit and actual prior priority, order attempt completeness, stock and protocol classes, short-sale rule compatibility, and the correlated away quote and destination. Treat each byte-level and event-order projection as separately verifiable."
+    },
+    {
+      "id": "PO-MWCB-SESSION-AND-PROCESSOR",
+      "status": "open",
+      "question": "Derive the Nasdaq and cross-venue MWCB transition evidence from the public processors and venue event stream.",
+      "acceptance": "Prove previous index close and threshold dissemination, align trading-session dates and ET instants, identify the actual threshold-level event including jump or escalation ordering, and cover exceptions beyond the ordinary and 13:00-close schedules. Produce an authoritative Halt Cross calculation/check history, tie and collar rounding evidence, Level 2 reset and supersession, no-cross and separately halted-security adaptation, tape and NOII publications, and cross-venue coordination, including carryover and Level 3 sale classification. Reconcile the cutoff for away processors and other venues."
+    },
+    {
+      "id": "PO-VOLATILITY-FEED-RECEPTION",
+      "status": "open",
+      "question": "Derive the cited volatility observations from an authenticated production capture and synchronized local processing events.",
+      "acceptance": "Prove selection and coverage of the subscriber/session prefix, day/time-zone and timestamp alignment, and CQS operational line and numbering-epoch selection, reset, rollover and request logs. Map all active listing symbols and independent halts, and reconcile actual processor data at exact circuit-breaker boundaries. Extend the byte and state adapters to quote-state flags, complete NOII, one-sided bands, all in-scope transport and volatility messages, and applicable night-session rollout."
+    },
+    {
+      "id": "PO-EXECUTION-FEED-IDENTITY",
+      "status": "open",
+      "question": "Derive the same Nasdaq Market Center execution from the sequenced private order accounts and public displayed history.",
+      "acceptance": "Prove SoupBinTCP frame extraction, authentication, resume and mirrored-link deduplication, event/time alignment, and logical account and channel coverage. Relate private cancellations, AIQ, priority, non-displayed reserve balances, breaks and all public aliases to a complete candidate-book trace and clearing entries. Determine how each published match and cross identifier projects to tape and previously booked transactions. Supply authoritative private and public captures for cross-protocol historical claims."
+    },
+    {
+      "id": "PO-RESERVE-BOOK",
+      "status": "open",
+      "question": "Instantiate all displayed and hidden portions of one reserve order across its complete production lifecycle.",
+      "acceptance": "Prove trigger and dispatch chronology, identify any treatment when actual display exhaustion leaves less hidden than the selected refresh size, and reconcile already-odd-lot fills, boundary ticks and ordinary posting. Derive all portion identifiers, eligible candidate sets and total reserve from authenticated private and public records, including private cancels/replaces, update limiters, IOC, cross executions, Trade Now and clearing."
+    },
+    {
+      "id": "PO-MINIMUM-QUANTITY-OBSERVATION",
+      "status": "open",
+      "question": "Extract and certify the production boundary of the Nasdaq Minimum Quantity attribute.",
+      "acceptance": "Bind the actual MPID and port mode, tag and protocol, operative lot, eligible contra capacity and price/time priority to a complete engine snapshot. Confirm the pre-fill blocker disposition and ambiguous entry combinations. Refine resting and repriced attributes, rank, cancellation, ETC allocation and indicator history, and MIDP parent residual across concurrent lots and the final sequenced local recheck. Cover Trade Now and M-ELO+CB interactions, cancel/replace, and complete candidates for cross pricing."
+    }
+  ]
+}

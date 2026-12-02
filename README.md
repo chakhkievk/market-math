@@ -1,0 +1,50 @@
+# MarketMath
+
+MarketMath is a Lean 4 and Mathlib project for deductive research on market mechanisms. Its Nasdaq book projection connects security-indexed orders and histories to quote provenance, price checks, executions, and corporate-action cancellations. The post-trade modules link execution facts to anonymous participant reports and encode contractual settlement deadlines and same-day broker-dealer workflow duties. Regulation NMS Rule 611 supplies a separate model of the required policies and trade-through exceptions. See the [versioned scope](SCOPE.md) for applicable revisions.
+
+The routing contracts cover selected public strategy conditions, away-lot accounting and broker controls. They connect returned shares to the book quantity update and describe the dispatch-time quantity needed to qualify as an intermarket sweep order. The [coverage inventory](COVERAGE.md) states which clauses and interactions have been verified.
+
+The closing contracts connect ordinary and special auction allocations to the common Nasdaq order quantity state. They include the national regular-hours pause conditions for LULD Closing Cross admission and the contingency hierarchy for official closing-price sources and order cancellation.
+
+The regular-hours LULD and Rule 4120 contracts also apply price bands to Nasdaq display, continuous execution, order repricing and cancellation, and to an order-lot dispatch. The effective processor state and order attributes enter through explicit evidence.
+
+The Rule 4121 market-wide controls wrap that same book. Declaring a market-wide halt preserves resident orders and blocks executions. Security-specific reopenings and the Level 3 session floor govern when trading may resume.
+
+The volatility feed adapters replay MoldUDP64 datagrams for UTP and native Pillar blocks for CQS. They connect either processor's announcement to the same Rule 4121 transition. A separate path connects regular UTP LULD band updates to the Nasdaq order guards. The TotalView-ITCH decoder represents the corresponding direct-feed status and threshold messages.
+
+The displayed-order replay derives order quantities and executions from TotalView-ITCH. The OUCH adapter resolves account, channel and exchange references and connects the two execution reports to the same Rule 4757 book debit. It can also match a reserve order's secondary publication reference with the observed ITCH fill.
+
+Rule 4703(h) shares that book through a reserve ledger with separate displayed portions and hidden quantity. The specification covers the initial split, portion debits, selected replenishment, posting races and publication order.
+
+Rule 4703(e) connects each Minimum Quantity entry mode to the executed shares and disposition of the residual in the same book. The related contracts check resting orders, cross eligibility, the separate Extended Trading Close, and the original minimum on MIDP returns.
+
+## Reproduce the build and audit
+
+With Git, elan and Python 3.11 or later installed, run from this directory.
+
+```sh
+lake update
+lake exe cache get Mathlib.Logic.Relation Mathlib.Basic.ExistsUnique Mathlib.Data.Set.Basic Mathlib.Algebra.Group.Nat.Defs Mathlib.Order.Nat Mathlib.Algebra.Order.Ring.Unbundled.Rat
+lake build
+python scripts/audit.py
+```
+
+Lean is pinned at v4.34.1. The Lake configuration pins Mathlib v4.34.1 by commit. For a checkout with the included manifest, Lake uses the resolved dependency revisions directly. The cache step is an optional shortcut for obtaining precompiled Mathlib imports. The audit checks reported theorem axioms, registry linkage, and coverage structure.
+
+To replay the compiled declaration closure through Lean's kernel in a fresh environment, run `lake env leanchecker --fresh MarketMath.Examples.MinimumQuantity`.
+
+- [Scope](SCOPE.md) and [sources](SOURCES.md) identify the reference slice and primary evidence.
+- [Architecture](ARCHITECTURE.md), [foundations](FOUNDATIONS.md) and [assumptions](ASSUMPTIONS.md) document the mathematical choices and preservation obligations.
+- [Coverage](COVERAGE.md), the [rule registry](research/rule_registry/rules.json) and the [coverage matrix](research/coverage/matrix.json) give the frontier of verified work.
+- [Semantic mappings](research/semantic_mappings/nasdaq-equity4.md) connect the predicates to the clauses.
+- [Quote, short-sale and settlement semantics](research/semantic_mappings/feeds-short-sales-and-settlement.md) give the evidence and preservation boundaries.
+- [Routing, ISO and market-access semantics](research/semantic_mappings/routing-iso-market-access.md) map the venue and regulatory predicates to the clauses and used inputs.
+- [Units, price increments and fees](research/semantic_mappings/units-ticks-and-fees.md) maps the operative lot, price-grid and execution-fee projections.
+- [Nasdaq auctions and closing publications](research/semantic_mappings/nasdaq-auctions-and-closing.md) maps the allocations, price criteria, book effects and official-price sources.
+- [LULD price bands and Nasdaq order handling](research/semantic_mappings/luld-price-bands-and-order-lifecycle.md) maps the national reference, quote and exception rules to the corresponding venue gates and order transitions.
+- [Nasdaq market-wide circuit breakers](research/semantic_mappings/nasdaq-market-wide-circuit-breakers.md) maps index thresholds, session boundaries and collar transitions to the book and its reopening cross.
+- [Volatility feed reception](research/semantic_mappings/volatility-feed-reception.md) maps protocol bytes, receipt evidence, regular price bands and security-level resumption to the shared book.
+- [Nasdaq order and execution feeds](research/semantic_mappings/nasdaq-order-and-execution-feeds.md) maps public display replay and private execution receipts to the order identity and share-debit rules.
+- [Nasdaq Reserve Size](research/semantic_mappings/nasdaq-reserve-size.md) maps entry, visible and hidden portions, replenishment and priority to the quantity book.
+- [Nasdaq Minimum Quantity](research/semantic_mappings/nasdaq-minimum-quantity.md) maps aggregate and individual matching, hidden posting, auction eligibility and MIDP returns to the relevant venue clauses.
+- [Roadmap](ROADMAP.md) gives the continuation order and acceptance conditions.
