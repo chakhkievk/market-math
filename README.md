@@ -68,3 +68,7 @@ To replay the compiled declaration closure through Lean's kernel in a fresh envi
 - [Nasdaq Reserve Size](research/semantic_mappings/nasdaq-reserve-size.md) maps entry, visible and hidden portions, replenishment and priority to the quantity book.
 - [Nasdaq Minimum Quantity](research/semantic_mappings/nasdaq-minimum-quantity.md) maps aggregate and individual matching, hidden posting, auction eligibility and MIDP returns to the relevant venue clauses.
 - [Roadmap](ROADMAP.md) gives the continuation order and acceptance conditions.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
