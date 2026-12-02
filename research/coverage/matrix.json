@@ -60,7 +60,7 @@
         "ruleClauses": "partial",
         "semanticFormalization": "local_clauses",
         "proofs": "local_clauses",
-        "crossModuleInteractions": "generic_only",
+        "crossModuleInteractions": "local_clauses",
         "marketInstance": "none"
       }
     },
@@ -354,7 +354,7 @@
         "ruleClauses": "partial",
         "semanticFormalization": "local_clauses",
         "proofs": "local_clauses",
-        "crossModuleInteractions": "none",
+        "crossModuleInteractions": "local_clauses",
         "marketInstance": "clause_slice"
       }
     },

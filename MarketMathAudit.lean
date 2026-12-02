@@ -9,6 +9,8 @@ import MarketMath.Examples.NasdaqRouting
 import MarketMath.Examples.NasdaqEntryChecks
 import MarketMath.Examples.NasdaqLifting
 import MarketMath.Examples.Agents
+import MarketMath.Examples.CoreClosure
+import MarketMath.Markets.US.NationalMarket
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -538,3 +540,31 @@ import MarketMath.Examples.Agents
 #print axioms MarketMath.Core.Population.TimeBoundedAgent.computable
 #print axioms MarketMath.Examples.Agents.agents_produce_a_trade
 #print axioms MarketMath.Examples.Agents.agents_trade_is_unique
+
+-- Timed agents, settlement, ecosystems and the national market
+#print axioms MarketMath.Core.TimedPopulation.onTime_step
+#print axioms MarketMath.Core.TimedPopulation.inFlight_not_overdue
+#print axioms MarketMath.Core.TimedPopulation.delivered_after_delay
+#print axioms MarketMath.Core.TimedPopulation.faster_wins
+#print axioms MarketMath.Core.TimedPopulation.faster_agent_first
+#print axioms MarketMath.Core.TimedPopulation.timed_history_is_venue_history
+#print axioms MarketMath.Core.TimedPopulation.faster_machine_wins
+#print axioms MarketMath.Core.Settlement.sum_eraseIdx
+#print axioms MarketMath.Core.Settlement.sum_eraseIdx_map
+#print axioms MarketMath.Core.Settlement.consistent_step
+#print axioms MarketMath.Core.Settlement.consistent_history
+#print axioms MarketMath.Core.Settlement.settled_when_clear
+#print axioms MarketMath.Core.Settlement.net_preserves_pending
+#print axioms MarketMath.Core.Settlement.balanced_step
+#print axioms MarketMath.Core.Settlement.balanced_history
+#print axioms MarketMath.Core.Settlement.settle_preserves_custody_supply
+#print axioms MarketMath.Core.Ecosystem.trade_at_one_venue
+#print axioms MarketMath.Core.Ecosystem.trade_within_protected_quotes
+#print axioms MarketMath.Core.Ecosystem.crossed_protected_market_freezes
+#print axioms MarketMath.US.nasdaq_trade_obeys_nasdaq
+#print axioms MarketMath.US.nasdaq_trade_within_national_quotes
+#print axioms MarketMath.Examples.CoreClosure.start_on_time
+#print axioms MarketMath.Examples.CoreClosure.timed_delivery_executes
+#print axioms MarketMath.Examples.CoreClosure.settlement_clears
+#print axioms MarketMath.Examples.CoreClosure.universal_would_trade
+#print axioms MarketMath.Examples.CoreClosure.crossed_national_market_freezes_venue_two
