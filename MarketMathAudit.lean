@@ -1,4 +1,6 @@
 import MarketMath.Examples.MinimumQuantity
+import MarketMath.Examples.Core
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -358,3 +360,44 @@ import MarketMath.Examples.MinimumQuantity
 #print axioms MarketMath.Examples.ReserveOrders.small_hidden_remainder_after_hidden_execution_stays_unpublished
 #print axioms MarketMath.Examples.ReserveOrders.reserve_order_posts_executes_and_refreshes_in_shared_quantity_book
 #print axioms MarketMath.Examples.ReserveOrders.itch_debit_precedes_new_display_and_matches_ouch_restatement
+
+-- Universal market core
+#print axioms MarketMath.Core.CallBook.demand_antitone
+#print axioms MarketMath.Core.CallBook.offer_monotone
+#print axioms MarketMath.Core.CallBook.volume_nonneg
+#print axioms MarketMath.Core.CallBook.volume_le_at_sell_limit
+#print axioms MarketMath.Core.CallBook.volume_max_at_sell_limit
+#print axioms MarketMath.Core.Positions.mem_balanced
+#print axioms MarketMath.Core.Positions.supply_after
+#print axioms MarketMath.Core.Positions.supply_preserved_iff
+#print axioms MarketMath.Core.Positions.balanced_reachable_iff_supply_eq
+#print axioms MarketMath.Core.Positions.transfer_balanced
+#print axioms MarketMath.Core.Venue.history_is_universal
+#print axioms MarketMath.Core.State.supply_step
+#print axioms MarketMath.Core.State.supply_history
+#print axioms MarketMath.Core.State.venue_supply_conserved
+#print axioms MarketMath.Core.State.wellFormed_step
+#print axioms MarketMath.Core.State.wellFormed_reaches
+#print axioms MarketMath.Core.State.quiescent_iff
+#print axioms MarketMath.Core.State.quiescent_spread
+#print axioms MarketMath.Core.Order.BetterPrice.irrefl
+#print axioms MarketMath.Core.Order.BetterPrice.trans
+#print axioms MarketMath.Core.Order.exists_common_price_iff_crosses
+#print axioms MarketMath.Core.selection_at_best_price
+#print axioms MarketMath.Core.Trade.movement_balanced
+#print axioms MarketMath.Core.Trade.supply_unchanged
+#print axioms MarketMath.Core.Trade.admissible_crosses
+#print axioms MarketMath.Core.Trade.buyer_pays_at_most
+#print axioms MarketMath.Core.Trade.seller_receives_at_least
+#print axioms MarketMath.Core.Trade.surplus_split
+#print axioms MarketMath.Examples.Core.submit_bid
+#print axioms MarketMath.Examples.Core.submit_ask
+#print axioms MarketMath.Examples.Core.trade_is_possible
+#print axioms MarketMath.Examples.Core.crossed_state_not_quiescent
+#print axioms MarketMath.Examples.Core.separated_quiescent
+#print axioms MarketMath.Examples.Core.call_wellFormed
+#print axioms MarketMath.Examples.Core.call_has_volume_maximiser
+#print axioms MarketMath.Nasdaq.Equity4.Rule4757.betterPrice_iff_core
+#print axioms MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_trans
+#print axioms MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_refines_price
+#print axioms MarketMath.Nasdaq.Equity4.Rule4757.ordinary_selection_at_best_price

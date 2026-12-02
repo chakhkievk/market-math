@@ -1,5 +1,23 @@
 # MarketMath
 
+## The market as a mathematical object
+
+`MarketMath/Core` defines the market itself, before any exchange rulebook. It contains no statistics, no probability and no behavioural or equilibrium assumptions.
+
+| Object | Definition | What is proved |
+|---|---|---|
+| Ledger (`Core/Ledger`) | `Asset → Holder →₀ G`: finitely supported signed positions in any additive group | Supply is a group homomorphism. A movement conserves supply iff it lies in its kernel. Two ledgers are internally reachable from each other iff they have equal supply |
+| Order (`Core/Order`) | A conditional offer: owner, instrument, quote asset, side, optional limit, quantity | Price priority is a strict order. A market order is just an order with no limit |
+| Trade (`Core/Trade`) | Buyer order, seller order, price, quantity, and its ledger movement | Trades conserve every asset. A common acceptable price exists iff the orders cross. Nobody trades past their limit. Total surplus is `(bid − ask)·q` whatever the price |
+| Priority (`Core/Priority`) | Any strict relation that refines price | A priority-respecting selection always trades at the best price |
+| Call auction (`Core/Auction`) | Demand and offered supply *derived* from submitted orders | Demand is antitone and supply monotone. Maximal volume is attained at a submitted sell limit |
+| Market (`Core/Market`) | A labelled transition system on (ledger, live orders). External events: submit, cancel, flow. Internal events: admissible trades | Supply changes exactly by external flows on every history. Remaining quantities stay nonnegative. No trade is possible iff no active pair crosses, so every quiescent market has a strictly positive spread |
+| Venue (`Core/Market`) | A rulebook is a restriction of the universal step relation | Every venue history is a universal history, so every core theorem holds on every venue |
+
+Concrete market structure is therefore derived, not assumed: the order book is the set of live orders, best prices and the spread are functions of the state, and supply and demand curves are functions of the submitted orders. The Nasdaq Rule 4757(a)(1) ordinary rank is connected to this layer in `Markets/US/Nasdaq/Equity4/CoreBridge`. It is proved there to be a strict order that refines price, so Nasdaq best-price execution follows from the universal theorem. `Examples/Core` shows that the hypotheses of the main theorems are satisfiable.
+
+## Venue layer
+
 MarketMath is a Lean 4 and Mathlib project for deductive research on market mechanisms. Its Nasdaq book projection connects security-indexed orders and histories to quote provenance, price checks, executions, and corporate-action cancellations. The post-trade modules link execution facts to anonymous participant reports and encode contractual settlement deadlines and same-day broker-dealer workflow duties. Regulation NMS Rule 611 supplies a separate model of the required policies and trade-through exceptions. See the [versioned scope](SCOPE.md) for applicable revisions.
 
 The routing contracts cover selected public strategy conditions, away-lot accounting and broker controls. They connect returned shares to the book quantity update and describe the dispatch-time quantity needed to qualify as an intermarket sweep order. The [coverage inventory](COVERAGE.md) states which clauses and interactions have been verified.

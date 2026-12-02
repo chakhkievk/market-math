@@ -2,6 +2,7 @@
 
 | Layer | Current modules | Interfaces and later additions |
 |---|---|---|
+| Universal market object | Core/Ledger, Order, Trade, Priority, Auction, Market | The market as a transition system on ledger and live orders. External events (submit, cancel, flow) are open inputs. Internal trades are exactly the admissible ones. A venue is a `Venue.rule` restriction, so universal theorems transfer to it. Nasdaq ordinary priority is connected through Nasdaq/Equity4/CoreBridge |
 | Universal primitives | Foundations/OpenSystem, Foundations/Clause, Time/EventOrders, Information/Observation | Arbitrary carriers, indexed clocks and observations, relational steps, and scoped projections |
 | Market mechanisms | Execution/Decrement, Regulation/Obligation | Additive balance and legal duties. Add typed instruments, orders, priority, accounting and settlement as source-backed mechanisms need them |
 | Composition | Composition/Wiring, Network and Restriction | A dependent product assembles an arbitrary family of components with witnesses for active local transitions. Restriction applies a mechanical clause and preserves an already-labeled history in the underlying candidate relation |
