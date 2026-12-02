@@ -12,6 +12,7 @@ import MarketMath.Examples.Agents
 import MarketMath.Examples.CoreClosure
 import MarketMath.Examples.GapWitnesses
 import MarketMath.Examples.PolyTimeAgent
+import MarketMath.Examples.SpecialCloseWitness
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreSpecialClose
 import MarketMath.Markets.US.NationalMarket
 
@@ -593,3 +594,10 @@ import MarketMath.Markets.US.NationalMarket
 #print axioms MarketMath.Examples.GapWitnesses.novation_split_accepted
 #print axioms MarketMath.Examples.GapWitnesses.ccp_flat_in_witness
 #print axioms MarketMath.Examples.GapWitnesses.minimum_quantity_allocation_executes
+#print axioms MarketMath.Examples.SpecialCloseWitness.band_is_threshold
+#print axioms MarketMath.Examples.SpecialCloseWitness.hybrid_admitted
+#print axioms MarketMath.Examples.SpecialCloseWitness.hybrid_maximizes
+#print axioms MarketMath.Examples.SpecialCloseWitness.hybrid_close_is_valid
+#print axioms MarketMath.Examples.SpecialCloseWitness.special_close_executes
+#print axioms MarketMath.Examples.SpecialCloseWitness.special_close_within_band
+#print axioms MarketMath.Examples.SpecialCloseWitness.special_close_excludes_other_prices
