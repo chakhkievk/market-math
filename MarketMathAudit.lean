@@ -489,3 +489,10 @@ import MarketMath.Examples.NasdaqRouting
 #print axioms MarketMath.Examples.NasdaqRouting.routed_coupled
 #print axioms MarketMath.Examples.NasdaqRouting.away_fill_step
 #print axioms MarketMath.Examples.NasdaqRouting.away_fill_keeps_coupling
+
+-- Failed-opening and closing-contingency cancellations
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuctionCancellations.cancels_execute
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuctionCancellations.scoped_cancellation_realised
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuctionCancellations.failed_opening_realised
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuctionCancellations.contingency_cancellation_realised
+#print axioms MarketMath.Examples.NasdaqAuction.scoped_cancellation_zeroes_only_the_scope

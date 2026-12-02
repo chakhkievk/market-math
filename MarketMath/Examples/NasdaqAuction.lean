@@ -1,4 +1,5 @@
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreCrossExecution
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreAuctionCancellations
 import MarketMath.Examples.Auctions
 import Mathlib.Tactic.NormNum
 
@@ -97,5 +98,25 @@ theorem closing_cross_executes_exactly :
     norm_num [regularClose, fiveShareFill, Auction.sharesAllocatedTo, Auction.Fill.sharesFor,
       start] at h
     linarith
+
+end MarketMath.Examples.NasdaqAuction
+
+namespace MarketMath.Examples.NasdaqAuction
+
+open MarketMath.Core MarketMath.Nasdaq.Equity4.CoreRefinement
+open MarketMath.Nasdaq.Equity4.CoreAuctionCancellations
+
+/-- A scoped cancellation of the buy interest executes and zeroes exactly that order:
+the sell order keeps its five shares. -/
+theorem scoped_cancellation_zeroes_only_the_scope :
+    ∃ after, (MarketMath.Nasdaq.Equity4.CoreAuction.withCrosses env).system.Executes closingBook
+        (cancelLabels () [false]) after ∧
+      project after () false = 0 ∧ project after () true = 5 := by
+  obtain ⟨after, history, zeroed, kept, _⟩ :=
+    scoped_cancellation_realised env (security := ()) (fun order => order = false) closingBook [false] (by simp)
+      (by intro order; cases order <;> simp [closingBook])
+  refine ⟨after, history, zeroed false rfl, ?_⟩
+  rw [kept true (by decide)]
+  simp [project, closingBook]
 
 end MarketMath.Examples.NasdaqAuction
