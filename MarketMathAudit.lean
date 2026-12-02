@@ -5,6 +5,7 @@ import MarketMath.Examples.NasdaqRefinement
 import MarketMath.Examples.NasdaqVenue
 import MarketMath.Examples.NasdaqAuction
 import MarketMath.Examples.NasdaqReserveMinimum
+import MarketMath.Examples.NasdaqRouting
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -474,3 +475,17 @@ import MarketMath.Examples.NasdaqReserveMinimum
 #print axioms MarketMath.Examples.NasdaqReserveMinimum.reserve_submission_is_consistent
 #print axioms MarketMath.Examples.NasdaqReserveMinimum.crossed_book_trades_universally
 #print axioms MarketMath.Examples.NasdaqReserveMinimum.minimum_keeps_crossed_book_quiescent
+
+-- Routing (Rule 4758) on the universal market
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.isTerminal_iff
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.internal_keeps_or_closes
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.leg_coupled
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.coupled_step
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.coupled_history
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.lot_total_step
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.lot_total_history
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.routed_shares_accounted
+#print axioms MarketMath.Nasdaq.Equity4.CoreRouting.doti_never_posts
+#print axioms MarketMath.Examples.NasdaqRouting.routed_coupled
+#print axioms MarketMath.Examples.NasdaqRouting.away_fill_step
+#print axioms MarketMath.Examples.NasdaqRouting.away_fill_keeps_coupling
