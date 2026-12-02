@@ -446,3 +446,13 @@ import MarketMath.Examples.NasdaqAuction
 #print axioms MarketMath.Nasdaq.Equity4.CoreAuction.cross_volume_le_demand_and_offer
 #print axioms MarketMath.Examples.NasdaqAuction.closing_cross_executes
 #print axioms MarketMath.Examples.NasdaqAuction.closing_cross_excludes_other_prices
+
+-- Exact execution of Nasdaq crosses
+#print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.tradeVolume_fillLabels
+#print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.allocated_pos_has_leg
+#print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.afterFill_remaining_same
+#print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.afterFill_remaining_other
+#print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.fills_execute
+#print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.cross_realises_run_exactly
+#print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.run_volume_le_demand_and_offer
+#print axioms MarketMath.Examples.NasdaqAuction.closing_cross_executes_exactly

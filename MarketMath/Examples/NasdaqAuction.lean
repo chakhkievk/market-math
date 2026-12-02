@@ -1,4 +1,4 @@
-import MarketMath.Markets.US.Nasdaq.Equity4.CoreAuction
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreCrossExecution
 import MarketMath.Examples.Auctions
 import Mathlib.Tactic.NormNum
 
@@ -62,5 +62,40 @@ theorem closing_cross_excludes_other_prices (price quantity : ℚ) (away : price
     ¬ (withCrosses env).system.step closingBook
       (.trade ⟨(), false⟩ ⟨(), true⟩ price quantity) () next :=
   cross_excludes_continuous_trades (run := regularClose) rfl away
+
+open MarketMath.Nasdaq.Equity4.CoreCrossExecution MarketMath.Nasdaq.Equity4.CoreRefinement in
+/-- The whole closing cross executes on the universal market, and both orders end with
+zero remaining quantity on the projected Rule 4757 book. -/
+theorem closing_cross_executes_exactly :
+    ∃ after, (withCrosses env).system.Executes closingBook
+        (fillLabels () regularClose.selectedPrice regularClose.fills) after ∧
+      project after () false = 0 ∧ project after () true = 0 := by
+  have exec : Executable closingBook () regularClose :=
+    { valid := ordinary_closing_cross_has_a_fully_evidenced_run
+      buyLive := by intro fill mem; simp [regularClose, fiveShareFill] at mem; subst mem; simp [closingBook]
+      sellLive := by intro fill mem; simp [regularClose, fiveShareFill] at mem; subst mem; simp [closingBook]
+      opposes := by intro fill mem; simp [regularClose, fiveShareFill] at mem; subst mem; exact ⟨rfl, rfl, rfl, rfl⟩
+      buyAccepts := by
+        intro fill mem; simp [regularClose, fiveShareFill] at mem; subst mem
+        simp [closingBook, fiveShareFill, buyTerms, Core.Order.Accepts, regularClose]
+      sellAccepts := by
+        intro fill mem; simp [regularClose, fiveShareFill] at mem; subst mem
+        simp [closingBook, fiveShareFill, sellTerms, Core.Order.Accepts, regularClose]
+      room := by
+        intro order _
+        cases order <;> norm_num [regularClose, fiveShareFill, Auction.sharesAllocatedTo,
+          Auction.Fill.sharesFor, closingBook] }
+  obtain ⟨after, history, debit, _, _⟩ := cross_realises_run_exactly env exec (fun _ _ _ => rfl)
+  refine ⟨after, history, ?_, ?_⟩
+  · have h := debit false
+    have start : project closingBook () false = 5 := by simp [project, closingBook]
+    norm_num [regularClose, fiveShareFill, Auction.sharesAllocatedTo, Auction.Fill.sharesFor,
+      start] at h
+    linarith
+  · have h := debit true
+    have start : project closingBook () true = 5 := by simp [project, closingBook]
+    norm_num [regularClose, fiveShareFill, Auction.sharesAllocatedTo, Auction.Fill.sharesFor,
+      start] at h
+    linarith
 
 end MarketMath.Examples.NasdaqAuction
