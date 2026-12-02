@@ -5,6 +5,7 @@ import MarketMath.Core.Priority
 import MarketMath.Core.Auction
 import MarketMath.Core.Market
 import MarketMath.Core.SinglePrice
+import MarketMath.Core.StatefulVenue
 import MarketMath.Foundations.Clause
 import MarketMath.Composition.Wiring
 import MarketMath.Composition.Network
@@ -39,3 +40,5 @@ import MarketMath.Markets.US.Nasdaq.Equity4.CoreRefinement
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreVenue
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreAuction
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreCrossExecution
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreReserve
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreMinimumQuantity

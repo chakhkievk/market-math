@@ -4,6 +4,7 @@ import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
 import MarketMath.Examples.NasdaqRefinement
 import MarketMath.Examples.NasdaqVenue
 import MarketMath.Examples.NasdaqAuction
+import MarketMath.Examples.NasdaqReserveMinimum
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -456,3 +457,20 @@ import MarketMath.Examples.NasdaqAuction
 #print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.cross_realises_run_exactly
 #print axioms MarketMath.Nasdaq.Equity4.CoreCrossExecution.run_volume_le_demand_and_offer
 #print axioms MarketMath.Examples.NasdaqAuction.closing_cross_executes_exactly
+
+-- Stateful venues, reserve orders and Minimum Quantity
+#print axioms MarketMath.Core.StatefulVenue.history_projects
+#print axioms MarketMath.Core.StatefulVenue.supply_conserved
+#print axioms MarketMath.Core.StatefulVenue.invariant_of_steps
+#print axioms MarketMath.Nasdaq.Equity4.CoreReserve.leg_consistent
+#print axioms MarketMath.Nasdaq.Equity4.CoreReserve.step_preserves
+#print axioms MarketMath.Nasdaq.Equity4.CoreReserve.reserve_pieces_match_remaining
+#print axioms MarketMath.Nasdaq.Equity4.CoreReserve.hidden_plus_displayed_eq_remaining
+#print axioms MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.effectiveMinimum_cast
+#print axioms MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.gate_agrees_with_nasdaq
+#print axioms MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.legs_clear
+#print axioms MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.minimum_blocks_small_incoming
+#print axioms MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.trade_meets_effective_minimum
+#print axioms MarketMath.Examples.NasdaqReserveMinimum.reserve_submission_is_consistent
+#print axioms MarketMath.Examples.NasdaqReserveMinimum.crossed_book_trades_universally
+#print axioms MarketMath.Examples.NasdaqReserveMinimum.minimum_keeps_crossed_book_quiescent
