@@ -49,7 +49,7 @@ lake build
 python scripts/audit.py
 ```
 
-Lean is pinned at v4.34.1. The Lake configuration pins Mathlib v4.34.1 by commit. For a checkout with the included manifest, Lake uses the resolved dependency revisions directly. The cache step is an optional shortcut for obtaining precompiled Mathlib imports. The audit checks reported theorem axioms, registry linkage, and coverage structure.
+Lean is pinned at v4.34.1. Offline, the Mathlib packages can be copied from another local project that pins the same Mathlib commit into `.lake/packages`. `lake build` then reuses them. The Lake configuration pins Mathlib v4.34.1 by commit. For a checkout with the included manifest, Lake uses the resolved dependency revisions directly. The cache step is an optional shortcut for obtaining precompiled Mathlib imports. The audit checks reported theorem axioms, registry linkage, and coverage structure.
 
 To replay the compiled declaration closure through Lean's kernel in a fresh environment, run `lake env leanchecker --fresh MarketMath.Examples.MinimumQuantity`.
 

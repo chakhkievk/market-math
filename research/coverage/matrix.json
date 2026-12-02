@@ -967,6 +967,23 @@
         "crossModuleInteractions": "none",
         "marketInstance": "clause_slice"
       }
+    },
+    {
+      "id": "universal_market_core",
+      "label": "The market as a mathematical object: ledger, orders, trades, priority, auctions, transition system and venue restriction",
+      "sourceIds": [],
+      "ruleIds": [],
+      "openObligations": [
+        "PO-CORE-FACTORING"
+      ],
+      "dimensions": {
+        "sourceDocuments": "none",
+        "ruleClauses": "none",
+        "semanticFormalization": "foundations_or_interfaces",
+        "proofs": "foundations_only",
+        "crossModuleInteractions": "local_clauses",
+        "marketInstance": "clause_slice"
+      }
     }
   ]
 }

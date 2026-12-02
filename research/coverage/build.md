@@ -1,5 +1,11 @@
 # Verification record
 
+## Universal market and Nasdaq factoring (December 2, 2026, later build)
+
+The build reused locally built Mathlib packages at the pinned commit, with Lean v4.34.1. `lake build` passed for both default targets. `python scripts/audit.py` checked every project theorem with `#print axioms`, and the only reported axioms were `Classical.choice`, `Quot.sound` and `propext`. The universal core (`MarketMath/Core`) and the Nasdaq connection modules (`CoreRefinement`, `CoreLifting`, `CoreVenue`, `CoreAuction`, `CoreCrossExecution`, `CoreAuctionCancellations`, `CoreReserve`, `CoreMinimumQuantity`, `CoreRouting`, `CoreEntryChecks`) have nonvacuity witnesses in `MarketMath/Examples/Core*` and `Nasdaq*` files. These include a closing cross executed to completion, a crossed book held by a halt, by a Minimum Quantity gate and by AIQ, a reserve posting, a routed lot filled away and a Nasdaq execution lifted back to universal events.
+
+## Earlier record
+
 The December 2, 2026 Windows build used Lean v4.34.1 and Mathlib commit d13f23b723b8a846827a245b89c10fc7d3f11612. The Lake configuration and dependency manifest agree on the Mathlib revision.
 
 - `lake build` passed for both default targets across 673 jobs.

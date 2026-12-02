@@ -48,10 +48,14 @@
       "conflictsAndPrecedence": [],
       "leanDeclarations": [
         "MarketMath.Nasdaq.Equity4.Rule4757.ordinaryPrecedes",
-        "MarketMath.Nasdaq.Equity4.Rule4757.OrdinarySelection.valid"
+        "MarketMath.Nasdaq.Equity4.Rule4757.OrdinarySelection.valid",
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_trans",
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_selection_at_best_price"
       ],
       "auditedTheorems": [
-        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_selection_cannot_skip_higher_rank"
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_selection_cannot_skip_higher_rank",
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_trans",
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_selection_at_best_price"
       ],
       "status": "verified",
       "openObligations": [
@@ -92,11 +96,13 @@
       "conflictsAndPrecedence": [],
       "leanDeclarations": [
         "MarketMath.Nasdaq.Equity4.Rule4757.ordinaryPrecedes",
-        "MarketMath.Nasdaq.Equity4.Rule4757.OrdinarySelection.valid"
+        "MarketMath.Nasdaq.Equity4.Rule4757.OrdinarySelection.valid",
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_trans"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_selection_cannot_skip_higher_rank",
-        "MarketMath.Nasdaq.Equity4.Rule4757.displayed_precedes_non_displayed_at_equal_price"
+        "MarketMath.Nasdaq.Equity4.Rule4757.displayed_precedes_non_displayed_at_equal_price",
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_trans"
       ],
       "status": "verified",
       "openObligations": [
@@ -138,11 +144,13 @@
       "conflictsAndPrecedence": [],
       "leanDeclarations": [
         "MarketMath.Nasdaq.Equity4.Rule4757.ordinaryPrecedes",
-        "MarketMath.Nasdaq.Equity4.Rule4757.OrdinarySelection.valid"
+        "MarketMath.Nasdaq.Equity4.Rule4757.OrdinarySelection.valid",
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_trans"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_selection_cannot_skip_higher_rank",
-        "MarketMath.Nasdaq.Equity4.Rule4757.displayed_precedes_non_displayed_at_equal_price"
+        "MarketMath.Nasdaq.Equity4.Rule4757.displayed_precedes_non_displayed_at_equal_price",
+        "MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_trans"
       ],
       "status": "verified",
       "openObligations": [
@@ -378,13 +386,19 @@
         "MarketMath.Nasdaq.Equity4.Rule4757.decrement",
         "MarketMath.Nasdaq.Equity4.Rule4757.OrderDecrement",
         "MarketMath.Debits.InDomain",
-        "MarketMath.Nasdaq.Equity4.bookRule"
+        "MarketMath.Nasdaq.Equity4.bookRule",
+        "MarketMath.Nasdaq.Equity4.CoreRefinement.trade_projects_to_execute",
+        "MarketMath.Nasdaq.Equity4.CoreRefinement.venue_respects_projection",
+        "MarketMath.Nasdaq.Equity4.CoreLifting.book_step_lifts"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Rule4757.decrement_full_iff",
         "MarketMath.Debits.remaining_unique",
         "MarketMath.Debits.consecutive",
-        "MarketMath.Nasdaq.Equity4.book_execution_debits_both_legs"
+        "MarketMath.Nasdaq.Equity4.book_execution_debits_both_legs",
+        "MarketMath.Nasdaq.Equity4.CoreRefinement.trade_projects_to_execute",
+        "MarketMath.Nasdaq.Equity4.CoreRefinement.venue_respects_projection",
+        "MarketMath.Nasdaq.Equity4.CoreLifting.book_step_lifts"
       ],
       "status": "verified",
       "openObligations": [
@@ -1303,12 +1317,16 @@
       "leanDeclarations": [
         "MarketMath.Nasdaq.Equity4.Rule4757.AIQStrategy.incomingAction",
         "MarketMath.Nasdaq.Equity4.Rule4757.cancellationEffect",
-        "MarketMath.Nasdaq.Equity4.bookRule"
+        "MarketMath.Nasdaq.Equity4.bookRule",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.no_self_trade",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.aiq_effect_realised"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Rule4757.cancellation_effect_unique",
         "MarketMath.Nasdaq.Equity4.Rule4757.decrement_both_extinguishes_equal_sizes",
-        "MarketMath.Nasdaq.Equity4.incoming_use_remover_cannot_cancel_on_book"
+        "MarketMath.Nasdaq.Equity4.incoming_use_remover_cannot_cancel_on_book",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.no_self_trade",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.aiq_effect_realised"
       ],
       "status": "verified",
       "openObligations": [
@@ -1437,13 +1455,19 @@
         "MarketMath.Nasdaq.Equity4.Rule4757.LOPEntry.rejects",
         "MarketMath.Nasdaq.Equity4.Rule4757.lopLimit",
         "MarketMath.Nasdaq.Equity4.Rule4757.lopThreshold",
-        "MarketMath.Nasdaq.Equity4.withObservedBookRules"
+        "MarketMath.Nasdaq.Equity4.withObservedBookRules",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.lop_rejected_never_enters",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.admitted_buy_within_threshold",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.admitted_sell_within_threshold"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Rule4757.lop_no_reference_no_rejection",
         "MarketMath.Nasdaq.Equity4.Rule4757.lop_threshold_equality_no_rejection",
         "MarketMath.Nasdaq.Equity4.Rule4757.lop_sell_at_or_below_bid_floor",
-        "MarketMath.Nasdaq.Equity4.lop_rejection_requires_observed_reference"
+        "MarketMath.Nasdaq.Equity4.lop_rejection_requires_observed_reference",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.lop_rejected_never_enters",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.admitted_buy_within_threshold",
+        "MarketMath.Nasdaq.Equity4.CoreEntryChecks.admitted_sell_within_threshold"
       ],
       "status": "verified",
       "openObligations": [
@@ -2430,7 +2454,9 @@
       "leanDeclarations": [
         "MarketMath.Nasdaq.Equity4.Rule4758.LotRule",
         "MarketMath.Nasdaq.Equity4.Rule4758.withLotRules",
-        "MarketMath.Nasdaq.Equity4.Rule4758.routedLotStep"
+        "MarketMath.Nasdaq.Equity4.Rule4758.routedLotStep",
+        "MarketMath.Nasdaq.Equity4.CoreRouting.routed_shares_accounted",
+        "MarketMath.Nasdaq.Equity4.CoreRouting.doti_never_posts"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Rule4758.lot_step_conserves_shares",
@@ -2438,7 +2464,9 @@
         "MarketMath.Nasdaq.Equity4.Rule4758.route_return_stamps_residue",
         "MarketMath.Nasdaq.Equity4.Rule4758.cancellation_request_leaves_lot_unchanged",
         "MarketMath.Nasdaq.Equity4.Rule4758.doti_return_cannot_post",
-        "MarketMath.Nasdaq.Equity4.Rule4758.posted_lot_matches_executable_residue"
+        "MarketMath.Nasdaq.Equity4.Rule4758.posted_lot_matches_executable_residue",
+        "MarketMath.Nasdaq.Equity4.CoreRouting.routed_shares_accounted",
+        "MarketMath.Nasdaq.Equity4.CoreRouting.doti_never_posts"
       ],
       "status": "verified",
       "openObligations": [
@@ -3421,12 +3449,18 @@
         "MarketMath.Nasdaq.Equity4.Auction.PriceView.standardSelects",
         "MarketMath.Nasdaq.Equity4.Auction.PriceView.agreesWithUnmatched",
         "MarketMath.Nasdaq.Equity4.Auction.CrossContext.provisionalSelection",
-        "MarketMath.Nasdaq.Equity4.Auction.postOnlyOverride"
+        "MarketMath.Nasdaq.Equity4.Auction.postOnlyOverride",
+        "MarketMath.Nasdaq.Equity4.CoreAuction.cross_trade_is_valid_fill",
+        "MarketMath.Nasdaq.Equity4.CoreCrossExecution.cross_realises_run_exactly",
+        "MarketMath.Nasdaq.Equity4.CoreCrossExecution.run_volume_le_demand_and_offer"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Auction.unmatched_count_unique_at_price",
         "MarketMath.Nasdaq.Equity4.Auction.unresolved_distance_tie_requires_a_reference",
-        "MarketMath.Nasdaq.Equity4.Auction.selected_price_maximizes_executable_shares"
+        "MarketMath.Nasdaq.Equity4.Auction.selected_price_maximizes_executable_shares",
+        "MarketMath.Nasdaq.Equity4.CoreAuction.cross_trade_is_valid_fill",
+        "MarketMath.Nasdaq.Equity4.CoreCrossExecution.cross_realises_run_exactly",
+        "MarketMath.Nasdaq.Equity4.CoreCrossExecution.run_volume_le_demand_and_offer"
       ],
       "status": "verified",
       "openObligations": [
@@ -4264,12 +4298,14 @@
         "MarketMath.Nasdaq.Equity4.Rule4120.BandReading.clearsDisplay",
         "MarketMath.Nasdaq.Equity4.Rule4120.MarketEvidence.executionClears",
         "MarketMath.Nasdaq.Equity4.Rule4120.MarketEvidence.agreesWithCore",
-        "MarketMath.Nasdaq.Equity4.Rule4120.withVolatilityBookRules"
+        "MarketMath.Nasdaq.Equity4.Rule4120.withVolatilityBookRules",
+        "MarketMath.Nasdaq.Equity4.CoreVenue.continuous_trade_clears_luld"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Rule4120.core_continuous_execution_respects_pause",
         "MarketMath.Nasdaq.Equity4.Rule4120.ordinary_core_trade_is_in_published_bands",
-        "MarketMath.Nasdaq.Equity4.Rule4120.primary_special_cross_may_clear_outside_continuous_bands"
+        "MarketMath.Nasdaq.Equity4.Rule4120.primary_special_cross_may_clear_outside_continuous_bands",
+        "MarketMath.Nasdaq.Equity4.CoreVenue.continuous_trade_clears_luld"
       ],
       "status": "verified",
       "openObligations": [
@@ -4508,13 +4544,15 @@
         "MarketMath.Nasdaq.Equity4.Rule4121.Level.declinePercent",
         "MarketMath.Nasdaq.Equity4.Rule4121.Level.indexThreshold",
         "MarketMath.Nasdaq.Equity4.Rule4121.Trigger.valid",
-        "MarketMath.Nasdaq.Equity4.Rule4121.withMarketWideCircuitBreakers"
+        "MarketMath.Nasdaq.Equity4.Rule4121.withMarketWideCircuitBreakers",
+        "MarketMath.Nasdaq.Equity4.CoreVenue.no_trade_after_new_market_halt"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Rule4121.late_temporary_decline_does_not_authorize_halt",
         "MarketMath.Nasdaq.Equity4.Rule4121.scheduled_trigger_cutoff_is_thirty_five_minutes_before_close",
         "MarketMath.Nasdaq.Equity4.Rule4121.level_cannot_halt_twice_on_same_day",
-        "MarketMath.Nasdaq.Equity4.Rule4121.market_halt_preserves_every_resident_order"
+        "MarketMath.Nasdaq.Equity4.Rule4121.market_halt_preserves_every_resident_order",
+        "MarketMath.Nasdaq.Equity4.CoreVenue.no_trade_after_new_market_halt"
       ],
       "status": "verified",
       "openObligations": [
@@ -5595,7 +5633,8 @@
         "MarketMath.Nasdaq.Equity4.Reserve.State.executes",
         "MarketMath.Nasdaq.Equity4.Reserve.State.refreshes",
         "MarketMath.Nasdaq.Equity4.Reserve.withReserveRules",
-        "MarketMath.Nasdaq.Equity4.Reserve.ExecutionEvidence.agreesWithLeg"
+        "MarketMath.Nasdaq.Equity4.Reserve.ExecutionEvidence.agreesWithLeg",
+        "MarketMath.Nasdaq.Equity4.CoreReserve.reserve_pieces_match_remaining"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.Reserve.portion_execution_debits_parent",
@@ -5606,7 +5645,8 @@
         "MarketMath.Nasdaq.Equity4.Reserve.book_refresh_preserves_every_parent_quantity",
         "MarketMath.Nasdaq.Equity4.Reserve.reserve_leg_explains_core_debit",
         "MarketMath.Examples.ReserveOrders.reserve_order_posts_executes_and_refreshes_in_shared_quantity_book",
-        "MarketMath.Examples.ReserveOrders.small_hidden_remainder_after_hidden_execution_stays_unpublished"
+        "MarketMath.Examples.ReserveOrders.small_hidden_remainder_after_hidden_execution_stays_unpublished",
+        "MarketMath.Nasdaq.Equity4.CoreReserve.reserve_pieces_match_remaining"
       ],
       "status": "verified",
       "openObligations": [
@@ -6022,12 +6062,16 @@
       "conflictsAndPrecedence": [],
       "leanDeclarations": [
         "MarketMath.Nasdaq.Equity4.MinimumQuantity.residualMinimum",
-        "MarketMath.Nasdaq.Equity4.MinimumQuantity.withRestingMinimum"
+        "MarketMath.Nasdaq.Equity4.MinimumQuantity.withRestingMinimum",
+        "MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.gate_agrees_with_nasdaq",
+        "MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.minimum_blocks_small_incoming"
       ],
       "auditedTheorems": [
         "MarketMath.Nasdaq.Equity4.MinimumQuantity.partial_residual_below_minimum_reduces_the_threshold",
         "MarketMath.Nasdaq.Equity4.MinimumQuantity.resting_minimum_checks_each_incoming_order",
-        "MarketMath.Nasdaq.Equity4.MinimumQuantity.posted_minimum_precludes_smaller_incoming_leg"
+        "MarketMath.Nasdaq.Equity4.MinimumQuantity.posted_minimum_precludes_smaller_incoming_leg",
+        "MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.gate_agrees_with_nasdaq",
+        "MarketMath.Nasdaq.Equity4.CoreMinimumQuantity.minimum_blocks_small_incoming"
       ],
       "status": "verified",
       "openObligations": [

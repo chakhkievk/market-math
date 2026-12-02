@@ -10,7 +10,8 @@
       "id": "PO-DECREMENT",
       "status": "open",
       "question": "Construct a concrete order and event projection proving same-order and same-unit correspondence.",
-      "acceptance": "Check the boundary cases of partial/complete execution, replenishment, replace, non-executing decrements, corrections and broken trades before composing balances."
+      "acceptance": "Check the boundary cases of partial/complete execution, replenishment, replace, non-executing decrements, corrections and broken trades before composing balances.",
+      "progress": "Universal trades project to Rule 4757(a)(2) debits of the same order (CoreRefinement.trade_projects_to_execute) and every allowed book step lifts back (CoreLifting.book_step_lifts). Identification of concrete protocol orders with universal identifiers remains open."
     },
     {
       "id": "PO-FEEDS",
@@ -40,13 +41,15 @@
       "id": "PO-ANTI-INTERNALIZATION",
       "status": "open",
       "question": "Define the full Rule 4757(a)(4) transition separately from execution decrement.",
-      "acceptance": "Connect the checked local quantity effects and incoming strategy to authorized activation, MPID/ownership/Sponsored Access, exact group scope and default precedence, timing and order age, and independent protocol revisions."
+      "acceptance": "Connect the checked local quantity effects and incoming strategy to authorized activation, MPID/ownership/Sponsored Access, exact group scope and default precedence, timing and order age, and independent protocol revisions.",
+      "progress": "AIQ self-trade prohibition and every cancellation strategy are realised as universal cancels and partial cancels (CoreEntryChecks). Activation, group scope and age evidence remain inputs."
     },
     {
       "id": "PO-ROUTING",
       "status": "open",
       "question": "Define routing interfaces, dependencies and exceptions.",
-      "acceptance": "Connect the clause predicates to end-to-end entry, local check, batch dispatch, return and posting histories. Prove reserved-lot disjointness and sum conservation for parent orders with concurrent children, exact observation and route-time quote membership, and connection to ordinary book rank, destination acknowledgements and Rule 611 exceptions. Instantiate the broker and error contracts with identities and clearing events, and cover strategy phase sequences, full-size allocations, market-access assessment adapters and operational eligibility of the DTC token instruction."
+      "acceptance": "Connect the clause predicates to end-to-end entry, local check, batch dispatch, return and posting histories. Prove reserved-lot disjointness and sum conservation for parent orders with concurrent children, exact observation and route-time quote membership, and connection to ordinary book rank, destination acknowledgements and Rule 611 exceptions. Instantiate the broker and error contracts with identities and clearing events, and cover strategy phase sequences, full-size allocations, market-access assessment adapters and operational eligibility of the DTC token instruction.",
+      "progress": "Rule 4758 lots are venue state coupled to universal orders; routed-share accounting is proved (CoreRouting.routed_shares_accounted). Destination policies and clearance records remain open."
     },
     {
       "id": "PO-COVERAGE",
@@ -94,7 +97,8 @@
       "id": "PO-AUCTION-ADAPTERS",
       "status": "open",
       "question": "Derive the cross input and allocation evidence from a venue history.",
-      "acceptance": "Prove complete candidate-price, entered residual and order-portion extraction; bind eligibility, phase, counterparty restrictions, comparative priority and source references. Derive complete late-LOC classifications, participant instructions, NOII/EOII source and sequence, closing imbalance fallback, cancellation scope and regular-hours, after-hours and ETC successor events from the same clock, order and publication state."
+      "acceptance": "Prove complete candidate-price, entered residual and order-portion extraction; bind eligibility, phase, counterparty restrictions, comparative priority and source references. Derive complete late-LOC classifications, participant instructions, NOII/EOII source and sequence, closing imbalance fallback, cancellation scope and regular-hours, after-hours and ETC successor events from the same clock, order and publication state.",
+      "progress": "A valid run executes exactly as universal trades with the allocation debit (CoreCrossExecution.cross_realises_run_exactly). Deriving the run from a venue history remains open."
     },
     {
       "id": "PO-CLOSING-PUB",
@@ -148,13 +152,20 @@
       "id": "PO-RESERVE-BOOK",
       "status": "open",
       "question": "Instantiate all displayed and hidden portions of one reserve order across its complete production lifecycle.",
-      "acceptance": "Prove trigger and dispatch chronology, identify any treatment when actual display exhaustion leaves less hidden than the selected refresh size, and reconcile already-odd-lot fills, boundary ticks and ordinary posting. Derive all portion identifiers, eligible candidate sets and total reserve from authenticated private and public records, including private cancels/replaces, update limiters, IOC, cross executions, Trade Now and clearing."
+      "acceptance": "Prove trigger and dispatch chronology, identify any treatment when actual display exhaustion leaves less hidden than the selected refresh size, and reconcile already-odd-lot fills, boundary ticks and ordinary posting. Derive all portion identifiers, eligible candidate sets and total reserve from authenticated private and public records, including private cancels/replaces, update limiters, IOC, cross executions, Trade Now and clearing.",
+      "progress": "The reserve ledger is the internal state of a stateful venue and its pieces always total the universal remaining quantity (CoreReserve.reserve_pieces_match_remaining)."
     },
     {
       "id": "PO-MINIMUM-QUANTITY-OBSERVATION",
       "status": "open",
       "question": "Extract and certify the production boundary of the Nasdaq Minimum Quantity attribute.",
       "acceptance": "Bind the actual MPID and port mode, tag and protocol, operative lot, eligible contra capacity and price/time priority to a complete engine snapshot. Confirm the pre-fill blocker disposition and ambiguous entry combinations. Refine resting and repriced attributes, rank, cancellation, ETC allocation and indicator history, and MIDP parent residual across concurrent lots and the final sequenced local recheck. Cover Trade Now and M-ELO+CB interactions, cancel/replace, and complete candidates for cross pricing."
+    },
+    {
+      "id": "PO-CORE-FACTORING",
+      "status": "open",
+      "question": "Factor every venue module through the universal market (Core.Venue / Core.StatefulVenue).",
+      "acceptance": "Done for the Rule 4757 quantity book (sound and complete), observed-book, LULD and Rule 4121 trade evidence, crosses and their exact execution, failed-opening and contingency cancellations, reserve ledger, resting Minimum Quantity gate, Rule 4758 lots, AIQ and LOP. Still owed: special-close runs, imbalance publication, reserve publication and posting races, Minimum Quantity entry scans and MIDP returns, routing destination policies and ISO sweep evidence, settlement and clearing as universal ledger flows, and fee and corporate-action flows."
     }
   ]
 }
