@@ -1,6 +1,7 @@
 import MarketMath.Examples.MinimumQuantity
 import MarketMath.Examples.Core
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
+import MarketMath.Examples.NasdaqRefinement
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -401,3 +402,13 @@ import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
 #print axioms MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_trans
 #print axioms MarketMath.Nasdaq.Equity4.Rule4757.ordinary_priority_refines_price
 #print axioms MarketMath.Nasdaq.Equity4.Rule4757.ordinary_selection_at_best_price
+
+-- Nasdaq book as a projection of the universal market
+#print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.project_live
+#print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.trade_projects_to_execute
+#print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.cancel_projects
+#print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.submit_projects
+#print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.flow_projects
+#print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.venue_respects_projection
+#print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.nasdaq_supply_conserved
+#print axioms MarketMath.Examples.NasdaqRefinement.nasdaq_trade_is_possible

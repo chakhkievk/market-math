@@ -34,3 +34,4 @@ import MarketMath.Markets.US.Regulation.ISO
 import MarketMath.Markets.US.Regulation.MarketAccess
 import MarketMath.Markets.US.Regulation.SettlementCycle
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreRefinement
