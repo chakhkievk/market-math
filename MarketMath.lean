@@ -6,6 +6,7 @@ import MarketMath.Core.Auction
 import MarketMath.Core.Market
 import MarketMath.Core.SinglePrice
 import MarketMath.Core.StatefulVenue
+import MarketMath.Core.Agents
 import MarketMath.Foundations.Clause
 import MarketMath.Composition.Wiring
 import MarketMath.Composition.Network

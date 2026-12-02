@@ -8,6 +8,7 @@ import MarketMath.Examples.NasdaqReserveMinimum
 import MarketMath.Examples.NasdaqRouting
 import MarketMath.Examples.NasdaqEntryChecks
 import MarketMath.Examples.NasdaqLifting
+import MarketMath.Examples.Agents
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -526,3 +527,14 @@ import MarketMath.Examples.NasdaqLifting
 #print axioms MarketMath.Nasdaq.Equity4.CoreLifting.lift_cancel_set
 #print axioms MarketMath.Nasdaq.Equity4.CoreLifting.book_step_lifts
 #print axioms MarketMath.Examples.NasdaqLifting.nasdaq_execution_lifts
+
+-- Agents
+#print axioms MarketMath.Core.State.Step.functional
+#print axioms MarketMath.Core.Population.wake_enabled
+#print axioms MarketMath.Core.Population.move_deterministic
+#print axioms MarketMath.Core.Population.history_determined
+#print axioms MarketMath.Core.Population.generated_history_is_venue_history
+#print axioms MarketMath.Core.Population.PolyTimeAgent.timeBounded
+#print axioms MarketMath.Core.Population.TimeBoundedAgent.computable
+#print axioms MarketMath.Examples.Agents.agents_produce_a_trade
+#print axioms MarketMath.Examples.Agents.agents_trade_is_unique

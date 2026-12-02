@@ -18,6 +18,7 @@
 | Measure theory | Appropriate for measures when the mechanism explicitly requires them | Deferred |
 | Temporal logic | Expiry, eventual delivery or settlement deadlines depend on time and traces | Defer until timed traces, exceptions and progress assumptions are pinned |
 | Transition systems | A relation can admit several possible labeled outputs and arbitrary open inputs | `Core/Market` is the universal market: one labelled relation on (ledger, live orders). A venue is a restriction, and a stateful venue is a product with venue state. Nasdaq's book is a projection, proved both sound and complete |
+| Computability and complexity | Participants are programs. Their observations are private and their programs unknown | `Core/Agents`: theorems quantify over all programs, or over programs computed by Mathlib Turing machines within a step bound or in polynomial time |
 | Game theory | Roles and allowed moves can support strategic analysis once objectives or preferences are explicit | Deferred. Participants supply actions without behavioral assumptions |
 | Information theory | Participant indistinguishability needs no distribution. Quantitative entropy requires further structure | Possible-world sets now. Quantitative measures deferred |
 

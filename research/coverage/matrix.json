@@ -52,14 +52,15 @@
         "US-MARKET-ACCESS"
       ],
       "openObligations": [
-        "PO-WIDER"
+        "PO-WIDER",
+        "PO-AGENT-TIMING"
       ],
       "dimensions": {
         "sourceDocuments": "partial",
         "ruleClauses": "partial",
-        "semanticFormalization": "foundations_or_interfaces",
-        "proofs": "foundations_only",
-        "crossModuleInteractions": "none",
+        "semanticFormalization": "local_clauses",
+        "proofs": "local_clauses",
+        "crossModuleInteractions": "generic_only",
         "marketInstance": "none"
       }
     },

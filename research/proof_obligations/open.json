@@ -166,6 +166,12 @@
       "status": "open",
       "question": "Factor every venue module through the universal market (Core.Venue / Core.StatefulVenue).",
       "acceptance": "Done for the Rule 4757 quantity book (sound and complete), observed-book, LULD and Rule 4121 trade evidence, crosses and their exact execution, failed-opening and contingency cancellations, reserve ledger, resting Minimum Quantity gate, Rule 4758 lots, AIQ and LOP. Still owed: special-close runs, imbalance publication, reserve publication and posting races, Minimum Quantity entry scans and MIDP returns, routing destination policies and ISO sweep evidence, settlement and clearing as universal ledger flows, and fee and corporate-action flows."
+    },
+    {
+      "id": "PO-AGENT-TIMING",
+      "status": "open",
+      "question": "Give agents' computation a duration in the market.",
+      "acceptance": "A timed population semantics in which an action computed in t machine steps takes effect t time units after the observation it uses. Theorems relating step bounds to the opportunities an agent can capture, and a concrete polynomial-time agent witness."
     }
   ]
 }
