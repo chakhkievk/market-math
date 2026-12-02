@@ -65,6 +65,7 @@ def ledgerRule (evidence : CState OrderId Holder Asset → ExecutionEvidence Ord
       (next id.1 id.2 = none ∨ ∃ opened, next id.1 id.2 = some opened ∧
         (opened.pieces.total : ℚ) = terms.quantity) ∧ UnchangedOutside ledger next {id}
   | .cancel id, next => next id.1 id.2 = none ∧ UnchangedOutside ledger next {id}
+  | .reduce id _, next => ledger id.1 id.2 = none ∧ next = ledger
   | .flow _, next => next = ledger
 
 def refreshRule (evidence : CState OrderId Holder Asset → ExecutionEvidence OrderId)
@@ -210,6 +211,23 @@ theorem step_preserves (base : Venue (Sigma OrderId) Holder Asset ℚ)
             cases now
           · rw [outside other here] at now
             obtain ⟨sec', o'⟩ := other
+            rw [unchanged sec' o' here]
+            exact consistent _ reserve now
+      | reduce id amount =>
+          obtain ⟨untracked, same⟩ := rule
+          change l' = l at same
+          obtain ⟨sec, o⟩ := id
+          change l sec o = none at untracked
+          obtain ⟨_, unchanged⟩ := reduce_projects core
+          intro other reserve now
+          change l' other.1 other.2 = some reserve at now
+          rw [same] at now
+          show project s' other.1 other.2 = _
+          by_cases here : other = ⟨sec, o⟩
+          · subst here
+            change l sec o = some reserve at now
+            rw [untracked] at now; cases now
+          · obtain ⟨sec', o'⟩ := other
             rw [unchanged sec' o' here]
             exact consistent _ reserve now
       | flow movement =>

@@ -113,6 +113,7 @@ def ledgerRule (env : Environment Id Holder Asset Center) (state : CState Id Hol
       LegRule env state lots next buyer seller quantity ∧ LegRule env state lots next seller buyer quantity ∧
         Unchanged lots next {buyer, seller}
   | .cancel order, next => CancelRule env lots next order ∧ Unchanged lots next {order}
+  | .reduce order _, next => (∀ lot, lots order = some lot → lot.location = .terminal) ∧ next = lots
   | .submit order terms, next =>
       (next order = none ∨ ∃ shares : ℕ, (shares : ℚ) = terms.quantity ∧
         next order = some ⟨.ready, shares, 0, 0, 0⟩) ∧ Unchanged lots next {order}
@@ -265,6 +266,19 @@ theorem coupled_step (base : Venue Id Holder Asset ℚ) (env : Environment Id Ho
             have old := coupled id now nowSeen notTerm
             exact ⟨fun live => old.1 (Finset.mem_of_mem_erase live),
               fun dead => old.2 (fun live => dead (Finset.mem_erase.mpr ⟨here, live⟩))⟩
+      | reduce order amount =>
+          obtain ⟨_, _, _, rfl⟩ := core
+          obtain ⟨onlyTerminal, same⟩ := rule
+          change l' = l at same
+          intro id now nowSeen notTerm
+          change l' id = some now at nowSeen
+          rw [same] at nowSeen
+          have old := coupled id now nowSeen notTerm
+          by_cases here : id = order
+          · subst here; exact absurd (onlyTerminal now nowSeen) notTerm
+          · show (id ∈ s.live → Function.update s.remaining order _ id = _) ∧ (id ∉ s.live → _)
+            rw [Function.update_of_ne here]
+            exact old
       | submit order terms =>
           obtain ⟨fresh, positive, rfl⟩ := core
           obtain ⟨opened, outside⟩ := rule
@@ -375,6 +389,11 @@ theorem lot_total_step (base : Venue Id Holder Asset ℚ) (env : Environment Id 
                 rw [cancelRule] at nowSeen; cases nowSeen; exact invariant _ hl
           · rw [outside order here] at nowSeen
             exact invariant now nowSeen
+      | reduce id amount =>
+          obtain ⟨_, same⟩ := rule
+          change l' = l at same
+          rw [same] at nowSeen
+          exact invariant now nowSeen
       | submit id terms =>
           obtain ⟨_, outside⟩ := rule
           have ne : order ≠ id := fun same => keeps (same ▸ rfl)

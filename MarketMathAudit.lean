@@ -6,6 +6,7 @@ import MarketMath.Examples.NasdaqVenue
 import MarketMath.Examples.NasdaqAuction
 import MarketMath.Examples.NasdaqReserveMinimum
 import MarketMath.Examples.NasdaqRouting
+import MarketMath.Examples.NasdaqEntryChecks
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -496,3 +497,18 @@ import MarketMath.Examples.NasdaqRouting
 #print axioms MarketMath.Nasdaq.Equity4.CoreAuctionCancellations.failed_opening_realised
 #print axioms MarketMath.Nasdaq.Equity4.CoreAuctionCancellations.contingency_cancellation_realised
 #print axioms MarketMath.Examples.NasdaqAuction.scoped_cancellation_zeroes_only_the_scope
+
+-- Partial cancellation, anti-internalization and Limit Order Protection
+#print axioms MarketMath.Nasdaq.Equity4.CoreRefinement.reduce_projects
+#print axioms MarketMath.Nasdaq.Equity4.CoreEntryChecks.no_self_trade
+#print axioms MarketMath.Nasdaq.Equity4.CoreEntryChecks.cancel_one
+#print axioms MarketMath.Nasdaq.Equity4.CoreEntryChecks.aiq_effect_realised
+#print axioms MarketMath.Nasdaq.Equity4.CoreEntryChecks.lop_rejected_never_enters
+#print axioms MarketMath.Nasdaq.Equity4.CoreEntryChecks.admitted_limit_not_outside
+#print axioms MarketMath.Nasdaq.Equity4.CoreEntryChecks.admitted_buy_within_threshold
+#print axioms MarketMath.Nasdaq.Equity4.CoreEntryChecks.admitted_sell_within_threshold
+#print axioms MarketMath.Examples.NasdaqEntryChecks.same_firm_cannot_trade
+#print axioms MarketMath.Examples.NasdaqEntryChecks.same_firm_would_trade_universally
+#print axioms MarketMath.Examples.NasdaqEntryChecks.decrement_both_realised
+#print axioms MarketMath.Examples.NasdaqEntryChecks.far_buy_is_rejected
+#print axioms MarketMath.Examples.NasdaqEntryChecks.far_buy_never_enters

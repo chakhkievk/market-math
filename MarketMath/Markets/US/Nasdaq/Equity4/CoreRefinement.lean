@@ -148,6 +148,18 @@ theorem cancel_projects {before after : State (Sigma OrderId) Holder Asset K}
     have ne : (⟨other, id⟩ : Sigma OrderId) ≠ ⟨security, order⟩ := notMem
     simp [project, Finset.mem_erase, ne]
 
+/-- A partial cancellation debits exactly that order on the projected book. -/
+theorem reduce_projects {before after : State (Sigma OrderId) Holder Asset K}
+    {security : Security} {order : OrderId security} {amount : K}
+    (step : before.Step (.reduce ⟨security, order⟩ amount) after) :
+    project after security order + amount = project before security order ∧
+      unchangedOutside (project before) (project after) {⟨security, order⟩} := by
+  obtain ⟨live, _, _, rfl⟩ := step
+  refine ⟨by simp [project, live], ?_⟩
+  intro other id notMem
+  have ne : (⟨other, id⟩ : Sigma OrderId) ≠ ⟨security, order⟩ := notMem
+  simp [project, ne]
+
 /-- A submission changes the projected book only at the new order, which receives
 its full quantity. -/
 theorem submit_projects {before after : State (Sigma OrderId) Holder Asset K}
@@ -192,6 +204,9 @@ def ProjectsCorrectly (before : State (Sigma OrderId) Holder Asset K) :
         bookRule (project before) (project after) (.execute s b quantity price none)
   | .cancel id, after =>
       bookRule (project before) (project after) (.cancelForIssuerAction ({id} : Set (Sigma OrderId)))
+  | .reduce id amount, after =>
+      project after id.1 id.2 + amount = project before id.1 id.2 ∧
+        unchangedOutside (project before) (project after) {id}
   | .submit id terms, after =>
       project after id.1 id.2 = terms.quantity ∧
         unchangedOutside (project before) (project after) {id}
@@ -213,6 +228,9 @@ theorem venue_respects_projection
   | cancel id =>
       obtain ⟨security, order⟩ := id
       exact cancel_projects core
+  | reduce id amount =>
+      obtain ⟨security, order⟩ := id
+      exact reduce_projects core
   | submit id terms =>
       obtain ⟨security, order⟩ := id
       exact submit_projects core

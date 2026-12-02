@@ -15,7 +15,7 @@ state.
 Events are of two kinds.
 
 * **External** events enter the open system from outside: order submission,
-  cancellation and ledger flows (issuance, redemption, deposits, withdrawals, dividends,
+  cancellation, partial cancellation (`reduce`) and ledger flows (issuance, redemption, deposits, withdrawals, dividends,
   fees paid to outside parties, corporate actions). No law is imposed on when or
   whether they happen.
 * **Internal** events are trades. The universal market allows exactly the admissible
@@ -51,6 +51,8 @@ inductive Event (Id : Type d) (Holder : Type h) (Asset : Type a) (K : Type k)
     [AddCommGroup K]
   | submit (id : Id) (order : Order Holder Asset K)
   | cancel (id : Id)
+  /-- Partial cancellation: lower an order's remaining quantity without removing it. -/
+  | reduce (id : Id) (amount : K)
   | trade (buyer seller : Id) (price quantity : K)
   | flow (movement : Positions Holder Asset K)
 
@@ -91,6 +93,9 @@ def Step (state : State Id Holder Asset K) : Event Id Holder Asset K →
           remaining := Function.update state.remaining id order.quantity }
   | .cancel id, next =>
       id ∈ state.live ∧ next = { state with live := state.live.erase id }
+  | .reduce id amount, next =>
+      id ∈ state.live ∧ 0 < amount ∧ amount ≤ state.remaining id ∧
+        next = { state with remaining := Function.update state.remaining id (state.remaining id - amount) }
   | .trade buyer seller price quantity, next =>
       buyer ∈ state.live ∧ seller ∈ state.live ∧ buyer ≠ seller ∧
         (state.tradeOf buyer seller price quantity).Admissible
@@ -155,6 +160,9 @@ theorem supply_step {before after : State Id Holder Asset K} {event : Event Id H
   | cancel id =>
       obtain ⟨_, rfl⟩ := step
       simp [Event.externalSupply]
+  | reduce id amount =>
+      obtain ⟨_, _, _, rfl⟩ := step
+      simp [Event.externalSupply]
   | trade buyer seller price quantity =>
       obtain ⟨_, _, _, _, rfl⟩ := step
       simp only [Event.externalSupply, add_zero]
@@ -206,6 +214,12 @@ theorem wellFormed_step [IsOrderedAddMonoid K] {before after : State Id Holder A
       obtain ⟨_, rfl⟩ := step
       intro other mem
       exact wf other (Finset.mem_of_mem_erase mem)
+  | reduce id amount =>
+      obtain ⟨_, _, room, rfl⟩ := step
+      intro other mem
+      by_cases same : other = id
+      · subst same; simp [sub_nonneg.mpr room]
+      · simp [Function.update, same, wf other mem]
   | trade buyer seller price quantity =>
       obtain ⟨_, _, distinct, admissible, rfl⟩ := step
       obtain ⟨_, _, buyerRoom, sellerRoom, _, _⟩ := admissible
