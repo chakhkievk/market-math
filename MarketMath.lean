@@ -33,6 +33,8 @@ import MarketMath.Markets.US.Nasdaq.Equity4.PostTrade
 import MarketMath.Markets.US.Nasdaq.Equity4.RouteLifecycle
 import MarketMath.Markets.US.Nasdaq.Equity4.RoutingIncidents
 import MarketMath.Markets.US.Clearing.CNS
+import MarketMath.Markets.US.Clearing.CNSAllocation
+import MarketMath.Markets.US.Clearing.LossAllocation
 import MarketMath.Markets.US.Regulation.OrderProtection
 import MarketMath.Markets.US.Regulation.QuoteAccess
 import MarketMath.Markets.US.Nasdaq.OpeningCrossFees

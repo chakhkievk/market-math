@@ -80,7 +80,7 @@
       "status": "open",
       "question": "What evidence links matched trades to the actual NSCC/DTC and regulatory processes?",
       "acceptance": "Map legal role and transaction identity, cash delivery and clearing state, calendar, authority, effective exemption orders, contract terms, affirmation, netting, guarantees, novation, fails and notices.",
-      "progress": "Core/Settlement: economic versus settled ownership, fails rolled to later dates, netting, and novation through a central counterparty (transfer_through, ccp_is_flat). Still owed, and not derivable without the primary documents: the NSCC/DTC operational procedures, buy-in and close-out timing, and default waterfalls."
+      "progress": "Core/Settlement: economic versus settled ownership, fails rolled to later dates, netting, and novation through a central counterparty (transfer_through, ccp_is_flat). Clearing/CNSAllocation (NSCC Rule 11, Procedure VII §§ E.4, J; edition effective October 31, 2025): priority-group allocation, Buy-In Intent schedule and Retransmittal Notices, CNS receipts and deliveries as balanced ledger movements with NSCC flat. Clearing/LossAllocation (Rule 4 §§ 3–6): defaulter resources, Corporate Contribution, pro rata rounds under Loss Allocation Caps, Event Period and withdrawal timing. Still owed: Procedure X buy-in execution pricing, DTC depository mechanics (collateral monitor, net debit cap), and the CNS money settlement computation of Procedure VII § F."
     },
     {
       "id": "PO-ISSUER-OPS",

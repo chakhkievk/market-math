@@ -664,6 +664,14 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-26/html/2024-06328.htm",
       "review": "Part II.A.1, examples for aggregate and opposite-side Minimum Quantity triggering",
       "versionEvidence": "The live rulebook lists October 7, 2024 as the rule's operative date. Nasdaq's trading alert gives a separate October 9 roll-out date for The Nasdaq Stock Market."
+    },
+    {
+      "id": "nscc-rules-2025-10-31",
+      "publisher": "NSCC",
+      "title": "NSCC Rules & Procedures, effective October 31, 2025",
+      "url": "https://www.dtcc.com/~/media/Files/Downloads/legal/rules/nscc_rules.pdf",
+      "review": "Rule 4 §§ 3–6, Rule 11, Procedure VII §§ E.4 and J",
+      "versionEvidence": "Cover page reads 'Effective October 31, 2025'. Formalized in Clearing/CNSAllocation and Clearing/LossAllocation."
     }
   ]
 }

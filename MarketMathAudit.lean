@@ -13,6 +13,7 @@ import MarketMath.Examples.CoreClosure
 import MarketMath.Examples.GapWitnesses
 import MarketMath.Examples.PolyTimeAgent
 import MarketMath.Examples.SpecialCloseWitness
+import MarketMath.Examples.NSCCWitness
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreSpecialClose
 import MarketMath.Markets.US.NationalMarket
 
@@ -601,3 +602,52 @@ import MarketMath.Markets.US.NationalMarket
 #print axioms MarketMath.Examples.SpecialCloseWitness.special_close_executes
 #print axioms MarketMath.Examples.SpecialCloseWitness.special_close_within_band
 #print axioms MarketMath.Examples.SpecialCloseWitness.special_close_excludes_other_prices
+
+-- NSCC CNS allocation, buy-ins and the loss waterfall
+#print axioms MarketMath.US.NSCC.CNSAllocation.ahead_succ
+#print axioms MarketMath.US.NSCC.CNSAllocation.ahead_mono
+#print axioms MarketMath.US.NSCC.CNSAllocation.fill_le_demand
+#print axioms MarketMath.US.NSCC.CNSAllocation.allocated_total
+#print axioms MarketMath.US.NSCC.CNSAllocation.allocated_le_supply
+#print axioms MarketMath.US.NSCC.CNSAllocation.priority
+#print axioms MarketMath.US.NSCC.CNSAllocation.complete_when_covered
+#print axioms MarketMath.US.NSCC.CNSAllocation.index_lt_of_key_lt
+#print axioms MarketMath.US.NSCC.CNSAllocation.higher_group_filled_first
+#print axioms MarketMath.US.NSCC.CNSAllocation.buy_in_before_standing
+#print axioms MarketMath.US.NSCC.CNSAllocation.older_first
+#print axioms MarketMath.US.NSCC.CNSAllocation.buy_in_group_schedule
+#print axioms MarketMath.US.NSCC.CNSAllocation.retransmittal_group_schedule
+#print axioms MarketMath.US.NSCC.CNSAllocation.effective_position_bounded
+#print axioms MarketMath.US.NSCC.CNSAllocation.flat_long_removes_intent
+#print axioms MarketMath.US.NSCC.CNSAllocation.execution_only_at_expiry
+#print axioms MarketMath.US.NSCC.CNSAllocation.greedy_notices_valid
+#print axioms MarketMath.US.NSCC.CNSAllocation.cns_movement_balanced
+#print axioms MarketMath.US.NSCC.CNSAllocation.transfer_at_target
+#print axioms MarketMath.US.NSCC.CNSAllocation.transfer_at_source
+#print axioms MarketMath.US.NSCC.CNSAllocation.nscc_position
+#print axioms MarketMath.US.NSCC.CNSAllocation.nscc_flat
+#print axioms MarketMath.US.NSCC.LossAllocation.waterfall_total
+#print axioms MarketMath.US.NSCC.LossAllocation.mutualized_eq
+#print axioms MarketMath.US.NSCC.LossAllocation.mutualized_nonneg
+#print axioms MarketMath.US.NSCC.LossAllocation.mutualized_only_after
+#print axioms MarketMath.US.NSCC.LossAllocation.contribution_across_periods
+#print axioms MarketMath.US.NSCC.LossAllocation.withdrawal_effective_by
+#print axioms MarketMath.US.NSCC.LossAllocation.payment_before_window_closes
+#print axioms MarketMath.US.NSCC.LossAllocation.shares_sum
+#print axioms MarketMath.US.NSCC.LossAllocation.share_le_cap
+#print axioms MarketMath.US.NSCC.LossAllocation.average_le_round_cap
+#print axioms MarketMath.US.NSCC.LossAllocation.remaining_after_rounds
+#print axioms MarketMath.US.NSCC.LossAllocation.rounds_finish
+#print axioms MarketMath.US.NSCC.LossAllocation.withdrawn_within_cap
+#print axioms MarketMath.US.NSCC.LossAllocation.collection_balanced
+#print axioms MarketMath.US.NSCC.LossAllocation.collection_covers
+#print axioms MarketMath.Examples.NSCCWitness.order_is_valid
+#print axioms MarketMath.Examples.NSCCWitness.buy_in_filled
+#print axioms MarketMath.Examples.NSCCWitness.standing_gets_rest
+#print axioms MarketMath.Examples.NSCCWitness.eight_delivered
+#print axioms MarketMath.Examples.NSCCWitness.fifty_mutualized
+#print axioms MarketMath.Examples.NSCCWitness.members_pay_only_after_layers
+#print axioms MarketMath.Examples.NSCCWitness.first_member_pays
+#print axioms MarketMath.Examples.NSCCWitness.second_member_pays
+#print axioms MarketMath.Examples.NSCCWitness.three_rounds
+#print axioms MarketMath.Examples.NSCCWitness.two_rounds_not_enough
