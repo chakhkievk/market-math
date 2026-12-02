@@ -14,6 +14,10 @@ import MarketMath.Examples.GapWitnesses
 import MarketMath.Examples.PolyTimeAgent
 import MarketMath.Examples.SpecialCloseWitness
 import MarketMath.Examples.NSCCWitness
+import MarketMath.Examples.NOIICapture
+import MarketMath.Examples.ItchProductionReplay
+import MarketMath.Core.Gain
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreWashTrades
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreSpecialClose
 import MarketMath.Markets.US.NationalMarket
 
@@ -651,3 +655,46 @@ import MarketMath.Markets.US.NationalMarket
 #print axioms MarketMath.Examples.NSCCWitness.second_member_pays
 #print axioms MarketMath.Examples.NSCCWitness.three_rounds
 #print axioms MarketMath.Examples.NSCCWitness.two_rounds_not_enough
+
+-- NOII publication schedule and the May 9, 2022 production capture
+#print axioms MarketMath.US.MarketData.NOII.mem_openingSchedule
+#print axioms MarketMath.US.MarketData.NOII.mem_closingSchedule
+#print axioms MarketMath.US.MarketData.NOII.mem_extendedCloseSchedule
+#print axioms MarketMath.US.MarketData.NOII.first_closing_cycle_after_1555
+#print axioms MarketMath.Examples.NOIICapture.opening_capture_matches_spec
+#print axioms MarketMath.Examples.NOIICapture.closing_capture_matches_spec
+#print axioms MarketMath.Examples.NOIICapture.extended_capture_matches_spec
+#print axioms MarketMath.Examples.NOIICapture.opening_batches_within_second
+#print axioms MarketMath.Examples.NOIICapture.closing_batches_within_second
+#print axioms MarketMath.Examples.NOIICapture.extended_batches_within_second
+#print axioms MarketMath.Examples.NOIICapture.opening_frame_decodes
+#print axioms MarketMath.Examples.NOIICapture.closing_frame_decodes
+#print axioms MarketMath.Examples.NOIICapture.extended_frame_decodes
+#print axioms MarketMath.Examples.NOIICapture.late_loc_reference_cycle
+
+-- A complete production day replayed
+#print axioms MarketMath.Examples.ItchProductionReplay.production_day_replays
+#print axioms MarketMath.Examples.ItchProductionReplay.production_day_notices
+#print axioms MarketMath.Examples.ItchProductionReplay.production_day_ends_flat
+#print axioms MarketMath.Examples.ItchProductionReplay.opening_2019_is_one_second_phase
+#print axioms MarketMath.Examples.ItchProductionReplay.closing_2019_is_one_second_phase
+
+-- Gain, arbitrage and manipulation
+#print axioms MarketMath.Core.Gain.idle_run_defeats_guarantee
+#print axioms MarketMath.Core.Gain.total_eq_sum
+#print axioms MarketMath.Core.Gain.gain_is_loss
+#print axioms MarketMath.Core.Gain.change_balanced
+#print axioms MarketMath.Core.Gain.gain_is_someone_elses_loss
+#print axioms MarketMath.Core.Gain.no_universal_gain
+#print axioms MarketMath.Core.Gain.self_trade_movement
+#print axioms MarketMath.Core.Gain.inert_step
+#print axioms MarketMath.Core.Gain.inert_counterparties_ledger_fixed
+#print axioms MarketMath.Core.Gain.inert_counterparties_no_gain
+#print axioms MarketMath.Core.Gain.transfer_apply
+#print axioms MarketMath.Core.Gain.round_trip_position
+#print axioms MarketMath.Core.Gain.quiescent_round_trip_loses
+#print axioms MarketMath.Core.Gain.crossed_book_arbitrage
+#print axioms MarketMath.Core.Gain.wash_trade_at_any_price
+#print axioms MarketMath.Core.Gain.wash_marks_any_value
+#print axioms MarketMath.Nasdaq.Equity4.CoreWashTrades.aiq_permits_without_common_group
+#print axioms MarketMath.Nasdaq.Equity4.CoreWashTrades.aiq_permits_unconfigured

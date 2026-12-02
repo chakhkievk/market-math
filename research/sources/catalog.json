@@ -672,6 +672,30 @@
       "url": "https://www.dtcc.com/~/media/Files/Downloads/legal/rules/nscc_rules.pdf",
       "review": "Rule 4 §§ 3–6, Rule 11, Procedure VII §§ E.4 and J",
       "versionEvidence": "Cover page reads 'Effective October 31, 2025'. Formalized in Clearing/CNSAllocation and Clearing/LossAllocation."
+    },
+    {
+      "id": "nasdaq-totalview-itch-5-2023",
+      "publisher": "Nasdaq",
+      "title": "Nasdaq TotalView-ITCH 5.0 specification (revision of April 28, 2023)",
+      "url": "https://nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf",
+      "review": "§ 1.1 system events, § 1.6 NOII message and dissemination schedule",
+      "versionEvidence": "Revision history lists April 28, 2023 as the latest change. Formalized in MarketData/NOIISchedule."
+    },
+    {
+      "id": "nasdaq-noii-capture-2022-05-09",
+      "publisher": "Nasdaq",
+      "title": "TotalView-ITCH NOII sample capture, May 9, 2022 (S050922-v50-NOII.txt.gz)",
+      "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/NOII/S050922-v50-NOII.txt.gz",
+      "review": "complete file: 6 system events, 5,954,777 NOII messages",
+      "versionEvidence": "96,588,423 bytes, SHA-256 d02060ab1f412bd5aeda6e81b6a37f5fae9aa2707d01f2f6640dbe45a52f4056. Checked in Examples/NOIICapture."
+    },
+    {
+      "id": "nasdaq-itch-capture-2019-01-30",
+      "publisher": "Nasdaq",
+      "title": "TotalView-ITCH 5.0 sample day, January 30, 2019 (01302019.NASDAQ_ITCH50.gz)",
+      "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/01302019.NASDAQ_ITCH50.gz",
+      "review": "complete file: 368,366,634 messages replayed; locate 3288 replayed in Lean",
+      "versionEvidence": "4,764,426,091 bytes, MD5 54b7afd0be7f925f7e9d67a23898827b (the published .md5sum link returned 404). Checked in Examples/ItchProductionReplay."
     }
   ]
 }
