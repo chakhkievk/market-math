@@ -7,6 +7,7 @@ import MarketMath.Examples.NasdaqAuction
 import MarketMath.Examples.NasdaqReserveMinimum
 import MarketMath.Examples.NasdaqRouting
 import MarketMath.Examples.NasdaqEntryChecks
+import MarketMath.Examples.NasdaqLifting
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -512,3 +513,16 @@ import MarketMath.Examples.NasdaqEntryChecks
 #print axioms MarketMath.Examples.NasdaqEntryChecks.decrement_both_realised
 #print axioms MarketMath.Examples.NasdaqEntryChecks.far_buy_is_rejected
 #print axioms MarketMath.Examples.NasdaqEntryChecks.far_buy_never_enters
+
+-- Lifting Nasdaq book steps to the universal market
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.executes_append
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.lifts_refl
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.lifts_step
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.book_ext
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.lift_zero_at
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.lift_reduce_at
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.lift_trade
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.cancels_execute_universal
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.lift_cancel_set
+#print axioms MarketMath.Nasdaq.Equity4.CoreLifting.book_step_lifts
+#print axioms MarketMath.Examples.NasdaqLifting.nasdaq_execution_lifts
