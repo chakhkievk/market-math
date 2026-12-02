@@ -10,6 +10,9 @@ import MarketMath.Examples.NasdaqEntryChecks
 import MarketMath.Examples.NasdaqLifting
 import MarketMath.Examples.Agents
 import MarketMath.Examples.CoreClosure
+import MarketMath.Examples.GapWitnesses
+import MarketMath.Examples.PolyTimeAgent
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreSpecialClose
 import MarketMath.Markets.US.NationalMarket
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
@@ -568,3 +571,25 @@ import MarketMath.Markets.US.NationalMarket
 #print axioms MarketMath.Examples.CoreClosure.settlement_clears
 #print axioms MarketMath.Examples.CoreClosure.universal_would_trade
 #print axioms MarketMath.Examples.CoreClosure.crossed_national_market_freezes_venue_two
+
+-- Closing the gaps
+#print axioms MarketMath.Examples.PolyTimeAgent.step_cons
+#print axioms MarketMath.Examples.PolyTimeAgent.step_nil
+#print axioms MarketMath.Examples.PolyTimeAgent.iterate_drain
+#print axioms MarketMath.Examples.PolyTimeAgent.init_is_running
+#print axioms MarketMath.Examples.PolyTimeAgent.drain_runs
+#print axioms MarketMath.Examples.PolyTimeAgent.silent_is_polyTime
+#print axioms MarketMath.Core.Ecosystem.trade_through_requires_sweep
+#print axioms MarketMath.Core.Settlement.transfer_through
+#print axioms MarketMath.Core.Settlement.ccp_is_flat
+#print axioms MarketMath.Nasdaq.Equity4.CoreSpecialClose.special_respects_projection
+#print axioms MarketMath.Nasdaq.Equity4.CoreSpecialClose.special_evidence
+#print axioms MarketMath.Nasdaq.Equity4.CoreSpecialClose.special_trade_is_valid_fill
+#print axioms MarketMath.Nasdaq.Equity4.CoreSpecialClose.special_trade_within_band
+#print axioms MarketMath.Nasdaq.Equity4.CoreSpecialClose.special_excludes_other_prices
+#print axioms MarketMath.Nasdaq.Equity4.CoreMinimumQuantityEntry.allocations_execute
+#print axioms MarketMath.Nasdaq.Equity4.CoreMinimumQuantityEntry.entry_realises_certified_residual
+#print axioms MarketMath.Examples.GapWitnesses.sweep_allows_trading_through
+#print axioms MarketMath.Examples.GapWitnesses.novation_split_accepted
+#print axioms MarketMath.Examples.GapWitnesses.ccp_flat_in_witness
+#print axioms MarketMath.Examples.GapWitnesses.minimum_quantity_allocation_executes

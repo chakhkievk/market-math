@@ -80,7 +80,7 @@
       "status": "open",
       "question": "What evidence links matched trades to the actual NSCC/DTC and regulatory processes?",
       "acceptance": "Map legal role and transaction identity, cash delivery and clearing state, calendar, authority, effective exemption orders, contract terms, affirmation, netting, guarantees, novation, fails and notices.",
-      "progress": "Core/Settlement separates economic ownership (ledger) from settled custody with open obligations, proves their consistency, balance and netting invariants, and gives a witness of trade-then-settle. Still owed: NSCC/DTC operational evidence, fails and default procedures."
+      "progress": "Core/Settlement: economic versus settled ownership, fails rolled to later dates, netting, and novation through a central counterparty (transfer_through, ccp_is_flat). Still owed, and not derivable without the primary documents: the NSCC/DTC operational procedures, buy-in and close-out timing, and default waterfalls."
     },
     {
       "id": "PO-ISSUER-OPS",
@@ -166,14 +166,14 @@
       "id": "PO-CORE-FACTORING",
       "status": "open",
       "question": "Factor every venue module through the universal market (Core.Venue / Core.StatefulVenue).",
-      "acceptance": "Done for the Rule 4757 quantity book (sound and complete), observed-book, LULD and Rule 4121 trade evidence, crosses and their exact execution, failed-opening and contingency cancellations, reserve ledger, resting Minimum Quantity gate, Rule 4758 lots, AIQ and LOP. Still owed: special-close runs, imbalance publication, reserve publication and posting races, Minimum Quantity entry scans and MIDP returns, routing destination policies and ISO sweep evidence, settlement and clearing as universal ledger flows, and fee and corporate-action flows. Added: timed agents, settlement layer and the multi-venue ecosystem with order protection, with the US national market as an instance."
+      "acceptance": "Factored through the universal market: the Rule 4757 quantity book (sound and complete), quote, Reg SHO, LULD and Rule 4121 evidence, crosses with exact execution, failed-opening and contingency cancellations, special closing runs, reserve ledger, Minimum Quantity resting gate and entry runs, Rule 4758 lots, AIQ, LOP, settlement with fails and novation, and the national ecosystem with order protection and the intermarket sweep exception. Still owed: a witness of a valid special closing run (its price-selection evidence has not been constructed), and the publication-timing evidence (imbalance publication, reserve refresh publication, posting races), which requires authenticated production feed captures not available here."
     },
     {
       "id": "PO-AGENT-TIMING",
-      "status": "open",
+      "status": "verified",
       "question": "Give agents' computation a duration in the market.",
       "acceptance": "A timed population semantics in which an action computed in t machine steps takes effect t time units after the observation it uses. Theorems relating step bounds to the opportunities an agent can capture, and a concrete polynomial-time agent witness.",
-      "progress": "Timed semantics in Core/Timed: delivery exactly after the decision delay, the no-overdue invariant, the race theorem, and decision delays from Mathlib TM2ComputableInTime machines (faster_machine_wins). Still owed: a concrete polynomial-time machine witness."
+      "progress": "Closed. Core/Timed gives the timed semantics, the race theorem and machine-measured delays. Examples/PolyTimeAgent gives a concrete FinTM2 machine computing an agent program in X + 1 steps."
     }
   ]
 }

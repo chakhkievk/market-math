@@ -23,7 +23,13 @@ Proved:
 * `balanced_history` and `custody_supply_history`: open obligations are always balanced,
   so settlement and netting never change custody supply. Only external flows do;
 * netting replaces many obligations by one with the same total, so every holder's net
-  pending position is unchanged (`net_preserves_pending`).
+  pending position is unchanged (`net_preserves_pending`);
+* a **fail** is an obligation not settled on its date. It may be *rolled* to a later
+  date, and economic ownership keeps it while custody does not;
+* **novation** splits an obligation into balanced parts with the same total. A central
+  counterparty is the case `transfer_through`: a transfer from `A` to `B` equals a
+  transfer from `A` to the CCP plus one from the CCP to `B`, and the CCP's own position
+  in the sum is zero (`ccp_is_flat`).
 -/
 
 namespace MarketMath.Core.Settlement
@@ -45,9 +51,13 @@ structure Books (Holder : Type h) (Asset : Type a) (K : Type k) [AddCommGroup K]
 noncomputable def Books.pending [AddCommGroup K] (books : Books Holder Asset K) : Positions Holder Asset K :=
   (books.obligations.map (·.movement)).sum
 
-inductive Internal
+inductive Internal (Holder : Type h) (Asset : Type a) (K : Type k) [AddCommGroup K]
   | settle (index : ℕ)
   | net (date : ℕ)
+  /-- A failed obligation is carried to a later settlement date. -/
+  | roll (index : ℕ) (date : ℕ)
+  /-- Replace an obligation by parts, for example by novation to a central counterparty. -/
+  | split (index : ℕ) (parts : List (Obligation Holder Asset K))
 
 variable [DecidableEq Id] [DecidableEq Asset] [CommRing K] [PartialOrder K]
 
@@ -65,17 +75,26 @@ def bookRule (dateOf : State Id Holder Asset K → ℕ) (state : State Id Holder
   | _, _, next => next = books
 
 def internalRule (_ : State Id Holder Asset K) (books : Books Holder Asset K) :
-    Internal → Books Holder Asset K → Prop
+    Internal Holder Asset K → Books Holder Asset K → Prop
   | .settle index, next =>
       ∃ obligation, books.obligations[index]? = some obligation ∧
         next.custody = books.custody + obligation.movement ∧
         next.obligations = books.obligations.eraseIdx index
   | .net date, next =>
       next.custody = books.custody ∧ next.obligations = [⟨books.pending, date⟩]
+  | .roll index date, next =>
+      ∃ obligation, books.obligations[index]? = some obligation ∧ obligation.date < date ∧
+        next.custody = books.custody ∧
+        next.obligations = (books.obligations.eraseIdx index) ++ [⟨obligation.movement, date⟩]
+  | .split index parts, next =>
+      ∃ obligation, books.obligations[index]? = some obligation ∧
+        (parts.map (·.movement)).sum = obligation.movement ∧
+        (∀ part ∈ parts, part.movement ∈ Positions.balanced) ∧
+        next.custody = books.custody ∧ next.obligations = (books.obligations.eraseIdx index) ++ parts
 
 /-- The settlement layer over a base venue. -/
 def layer (base : Venue Id Holder Asset K) (dateOf : State Id Holder Asset K → ℕ) :
-    StatefulVenue Id Holder Asset K (Books Holder Asset K) Internal where
+    StatefulVenue Id Holder Asset K (Books Holder Asset K) (Internal Holder Asset K) where
   rule state books event next nextBooks := base.rule state event next ∧ bookRule dateOf state books event next nextBooks
   internal := internalRule
 
@@ -120,7 +139,7 @@ theorem sum_eraseIdx_map {α M : Type*} [AddCommMonoid M] (f : α → M) (list :
 
 theorem consistent_step (base : Venue Id Holder Asset K) (dateOf : State Id Holder Asset K → ℕ)
     {before after : State Id Holder Asset K × Books Holder Asset K}
-    {label : StatefulVenue.Label Id Holder Asset K Internal}
+    {label : StatefulVenue.Label Id Holder Asset K (Internal Holder Asset K)}
     (step : (layer base dateOf).system.step before label () after) (consistent : Consistent before) :
     Consistent after := by
   obtain ⟨s, b⟩ := before
@@ -147,6 +166,21 @@ theorem consistent_step (base : Venue Id Holder Asset K) (dateOf : State Id Hold
           change b'.obligations = [⟨b.pending, date⟩] at obligations
           rw [custody, obligations]
           simp [Books.pending]
+      | roll index date =>
+          obtain ⟨obligation, found, _, custody, obligations⟩ := rule
+          change b'.custody = b.custody at custody
+          change b'.obligations = b.obligations.eraseIdx index ++ _ at obligations
+          change b.obligations[index]? = some obligation at found
+          rw [custody, obligations, List.map_append, List.sum_append,
+            ← sum_eraseIdx_map (·.movement) b.obligations index obligation found]
+          simp
+      | split index parts =>
+          obtain ⟨obligation, found, total, _, custody, obligations⟩ := rule
+          change b'.custody = b.custody at custody
+          change b'.obligations = b.obligations.eraseIdx index ++ parts at obligations
+          change b.obligations[index]? = some obligation at found
+          rw [custody, obligations, List.map_append, List.sum_append, total,
+            ← sum_eraseIdx_map (·.movement) b.obligations index obligation found]
   | external event =>
       obtain ⟨core, _, rule⟩ := step
       cases event with
@@ -191,7 +225,7 @@ theorem consistent_step (base : Venue Id Holder Asset K) (dateOf : State Id Hold
 /-- **Economic = settled + open obligations**, along every history. -/
 theorem consistent_history (base : Venue Id Holder Asset K) (dateOf : State Id Holder Asset K → ℕ)
     {first last : State Id Holder Asset K × Books Holder Asset K}
-    {labels : List (StatefulVenue.Label Id Holder Asset K Internal × Unit)}
+    {labels : List (StatefulVenue.Label Id Holder Asset K (Internal Holder Asset K) × Unit)}
     (history : (layer base dateOf).system.Executes first labels last) (start : Consistent first) :
     Consistent last :=
   StatefulVenue.invariant_of_steps _ Consistent
@@ -214,7 +248,7 @@ theorem net_preserves_pending (state : State Id Holder Asset K) (books next : Bo
 
 theorem balanced_step (base : Venue Id Holder Asset K) (dateOf : State Id Holder Asset K → ℕ)
     {before after : State Id Holder Asset K × Books Holder Asset K}
-    {label : StatefulVenue.Label Id Holder Asset K Internal}
+    {label : StatefulVenue.Label Id Holder Asset K (Internal Holder Asset K)}
     (step : (layer base dateOf).system.step before label () after) (balanced : Balanced before) :
     Balanced after := by
   obtain ⟨s, b⟩ := before
@@ -238,6 +272,22 @@ theorem balanced_step (base : Venue Id Holder Asset K) (dateOf : State Id Holder
           exact list_sum_mem (fun x hx => by
             obtain ⟨o', mem', rfl⟩ := List.mem_map.mp hx
             exact balanced o' mem')
+      | roll index date =>
+          obtain ⟨obligation, found, _, _, obligations⟩ := rule
+          rw [obligations]
+          intro o mem
+          rcases List.mem_append.mp mem with old | new
+          · exact balanced o (List.mem_of_mem_eraseIdx old)
+          · simp only [List.mem_singleton] at new
+            subst new
+            exact balanced obligation (List.mem_of_getElem? found)
+      | split index parts =>
+          obtain ⟨_, _, _, partsBalanced, _, obligations⟩ := rule
+          rw [obligations]
+          intro o mem
+          rcases List.mem_append.mp mem with old | new
+          · exact balanced o (List.mem_of_mem_eraseIdx old)
+          · exact partsBalanced o new
   | external event =>
       obtain ⟨_, _, rule⟩ := step
       simp only at rule
@@ -260,7 +310,7 @@ theorem balanced_step (base : Venue Id Holder Asset K) (dateOf : State Id Holder
 /-- Open obligations stay balanced along every history. -/
 theorem balanced_history (base : Venue Id Holder Asset K) (dateOf : State Id Holder Asset K → ℕ)
     {first last : State Id Holder Asset K × Books Holder Asset K}
-    {labels : List (StatefulVenue.Label Id Holder Asset K Internal × Unit)}
+    {labels : List (StatefulVenue.Label Id Holder Asset K (Internal Holder Asset K) × Unit)}
     (history : (layer base dateOf).system.Executes first labels last) (start : Balanced first) :
     Balanced last :=
   StatefulVenue.invariant_of_steps _ Balanced
@@ -272,5 +322,27 @@ theorem settle_preserves_custody_supply (custody : Positions Holder Asset K)
     {obligation : Obligation Holder Asset K} (balanced : obligation.movement ∈ Positions.balanced) :
     Positions.supply (custody + obligation.movement) = Positions.supply custody :=
   (Positions.supply_preserved_iff custody obligation.movement).mpr balanced
+
+omit [DecidableEq Id] [PartialOrder K] in
+/-- **Novation through a central counterparty.** A transfer from `source` to `target`
+equals the transfer from `source` to the CCP plus the transfer from the CCP to `target`. -/
+theorem transfer_through (asset : Asset) (source target ccp : Holder) (amount : K) :
+    Positions.transfer asset source target amount =
+      Positions.transfer asset source ccp amount + Positions.transfer asset ccp target amount := by
+  unfold Positions.transfer
+  rw [← Pi.single_add]
+  congr 1
+  abel
+
+omit [DecidableEq Id] [PartialOrder K] in
+/-- The CCP stands between both sides with a flat position. -/
+theorem ccp_is_flat (asset : Asset) (source target ccp : Holder) (amount : K)
+    (distinctSource : ccp ≠ source) (distinctTarget : ccp ≠ target) (other : Asset) :
+    Positions.transfer asset source target amount other ccp = 0 := by
+  unfold Positions.transfer
+  by_cases same : other = asset
+  · subst same
+    simp [Ne.symm distinctSource, Ne.symm distinctTarget]
+  · simp [same]
 
 end MarketMath.Core.Settlement

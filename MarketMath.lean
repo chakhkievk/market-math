@@ -51,3 +51,5 @@ import MarketMath.Markets.US.Nasdaq.Equity4.CoreAuctionCancellations
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreEntryChecks
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreLifting
 import MarketMath.Markets.US.NationalMarket
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreSpecialClose
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreMinimumQuantityEntry

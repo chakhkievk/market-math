@@ -74,7 +74,7 @@ def market : S :=
     fun _ => 5⟩
 
 def national : Ecosystem ℕ ℕ ℕ ℚ ℕ :=
-  ⟨fun id => if id ≤ 1 then id else 2, fun _ => anyVenue, fun _ id => id ≤ 1⟩
+  ⟨fun id => if id ≤ 1 then id else 2, fun _ => anyVenue, fun _ id => id ≤ 1, fun _ _ _ => False⟩
 
 theorem universal_would_trade : ∃ next, market.Step (.trade 2 3 (39 / 4) 5) next := by
   refine ⟨_, by simp [market], by simp [market], by decide, ?_, rfl⟩
@@ -85,6 +85,6 @@ theorem crossed_national_market_freezes_venue_two (price quantity : ℚ) (next :
     ¬ national.toVenue.system.step market (.trade 2 3 price quantity) () next :=
   Ecosystem.crossed_protected_market_freezes national (bidder := 0) (offerer := 1) (bid := 10) (ask := 9)
     (by simp [market]) (by simp [market]) (by simp [national]) (by simp [national])
-    rfl rfl rfl rfl (by norm_num) rfl rfl rfl rfl (by decide) (by decide)
+    rfl rfl rfl rfl (by norm_num) rfl rfl rfl rfl (by decide) (by decide) id id
 
 end MarketMath.Examples.CoreClosure
