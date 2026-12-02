@@ -4,6 +4,7 @@ import MarketMath.Core.Trade
 import MarketMath.Core.Priority
 import MarketMath.Core.Auction
 import MarketMath.Core.Market
+import MarketMath.Core.SinglePrice
 import MarketMath.Foundations.Clause
 import MarketMath.Composition.Wiring
 import MarketMath.Composition.Network
@@ -36,3 +37,4 @@ import MarketMath.Markets.US.Regulation.SettlementCycle
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreRefinement
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreVenue
+import MarketMath.Markets.US.Nasdaq.Equity4.CoreAuction

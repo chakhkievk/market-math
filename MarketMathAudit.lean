@@ -3,6 +3,7 @@ import MarketMath.Examples.Core
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
 import MarketMath.Examples.NasdaqRefinement
 import MarketMath.Examples.NasdaqVenue
+import MarketMath.Examples.NasdaqAuction
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -427,3 +428,21 @@ import MarketMath.Examples.NasdaqVenue
 #print axioms MarketMath.Examples.NasdaqVenue.nasdaq_continuous_trade_is_possible
 #print axioms MarketMath.Examples.NasdaqVenue.crossed_book_not_universally_quiescent
 #print axioms MarketMath.Examples.NasdaqVenue.crossed_book_quiescent_on_halted_venue
+
+-- Single-price batches and Nasdaq crosses
+#print axioms MarketMath.Core.sum_update_update_left
+#print axioms MarketMath.Core.sum_update_update_right
+#print axioms MarketMath.Core.State.trade_step_accounting
+#print axioms MarketMath.Core.State.demand_after_trades
+#print axioms MarketMath.Core.State.executes_reaches
+#print axioms MarketMath.Core.State.demandAt_nonneg
+#print axioms MarketMath.Core.State.offerAt_nonneg
+#print axioms MarketMath.Core.State.single_price_volume_le
+#print axioms MarketMath.Core.State.venue_single_price_volume_le
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuction.auction_respects_projection
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuction.phase_evidence_of_step
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuction.cross_trade_is_valid_fill
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuction.cross_excludes_continuous_trades
+#print axioms MarketMath.Nasdaq.Equity4.CoreAuction.cross_volume_le_demand_and_offer
+#print axioms MarketMath.Examples.NasdaqAuction.closing_cross_executes
+#print axioms MarketMath.Examples.NasdaqAuction.closing_cross_excludes_other_prices
