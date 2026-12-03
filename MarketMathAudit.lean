@@ -20,6 +20,13 @@ import MarketMath.Core.Gain
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreWashTrades
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreSpecialClose
 import MarketMath.Markets.US.NationalMarket
+import MarketMath.Pricing.ClosedForm
+import MarketMath.Pricing.Spread
+import MarketMath.Pricing.MarketHistory
+import MarketMath.Examples.BlackScholesSpread
+import MarketMath.Time.Latency
+import MarketMath.Time.Causality
+import MarketMath.Arbitrage.Networks
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -700,3 +707,135 @@ import MarketMath.Markets.US.NationalMarket
 #print axioms MarketMath.Core.Gain.wash_marks_any_value
 #print axioms MarketMath.Nasdaq.Equity4.CoreWashTrades.aiq_permits_without_common_group
 #print axioms MarketMath.Nasdaq.Equity4.CoreWashTrades.aiq_permits_unconfigured
+
+-- Option pricing: replication, the CRR formula, transaction costs and the Black–Scholes limit
+#print axioms MarketMath.Pricing.Binomial.Grid.u_sub_d_ne
+#print axioms MarketMath.Pricing.Binomial.Grid.q_balances
+#print axioms MarketMath.Pricing.Binomial.Grid.one_period
+#print axioms MarketMath.Pricing.Binomial.Grid.price_ne_zero
+#print axioms MarketMath.Pricing.Binomial.Grid.wealth_eq_value
+#print axioms MarketMath.Pricing.Binomial.Grid.replicates
+#print axioms MarketMath.Pricing.Binomial.Grid.unique_price
+#print axioms MarketMath.Pricing.Binomial.Grid.value_mul_pow
+#print axioms MarketMath.Pricing.Binomial.Grid.value_closed_form
+#print axioms MarketMath.Pricing.Ledger.buyer_positions
+#print axioms MarketMath.Pricing.Ledger.seller_positions
+#print axioms MarketMath.Pricing.Ledger.marked_wealth_buyer
+#print axioms MarketMath.Pricing.Ledger.marked_wealth_seller
+#print axioms MarketMath.Pricing.Ledger.interest_flow
+#print axioms MarketMath.Pricing.MarketHistory.rebalance_effect
+#print axioms MarketMath.Pricing.MarketHistory.interest_effect
+#print axioms MarketMath.Pricing.MarketHistory.realised_marked_wealth
+#print axioms MarketMath.Pricing.MarketHistory.market_replication
+#print axioms MarketMath.Pricing.MarketHistory.market_unique_price
+#print axioms MarketMath.Pricing.Spread.buy_cost
+#print axioms MarketMath.Pricing.Spread.sell_cost
+#print axioms MarketMath.Pricing.Binomial.Grid.q_nonneg
+#print axioms MarketMath.Pricing.Binomial.Grid.one_sub_q_nonneg
+#print axioms MarketMath.Pricing.Binomial.Grid.costWealth_balance
+#print axioms MarketMath.Pricing.Binomial.Grid.cost_replication_lower_bound
+#print axioms MarketMath.Pricing.Binomial.Grid.crr_price_insufficient
+#print axioms MarketMath.Pricing.Binomial.Grid.spread_forbids_crr_price
+#print axioms MarketMath.Pricing.Spread.quiescent_half_spread_pos
+#print axioms MarketMath.Pricing.Binomial.Grid.value_congr
+#print axioms MarketMath.Pricing.Binomial.Grid.value_sub
+#print axioms MarketMath.Pricing.Binomial.Grid.value_id
+#print axioms MarketMath.Pricing.Binomial.Grid.value_const
+#print axioms MarketMath.Pricing.Binomial.Grid.put_call_parity
+#print axioms MarketMath.Pricing.Binomial.Grid.weights_sum
+#print axioms MarketMath.Pricing.Limit.discount_pow
+#print axioms MarketMath.Pricing.Limit.charFun_add_finite
+#print axioms MarketMath.Pricing.Limit.charFun_finset_sum_finite
+#print axioms MarketMath.Pricing.Limit.charFun_logLaw
+#print axioms MarketMath.Pricing.Limit.logLaw_univ
+#print axioms MarketMath.Pricing.Limit.logLaw_isProbability
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_of_abs_sub_le
+#print axioms MarketMath.Pricing.Asymptotics.N_pos
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_N
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_inv_N
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_div_N
+#print axioms MarketMath.Pricing.Asymptotics.step_pos
+#print axioms MarketMath.Pricing.Asymptotics.N_mul_step_sq
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_step
+#print axioms MarketMath.Pricing.Asymptotics.eventually_abs_le_one
+#print axioms MarketMath.Pricing.Asymptotics.eventually_scaled_step_le
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_growth
+#print axioms MarketMath.Pricing.Asymptotics.exp_third
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_cosh
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_cos
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_sin_div
+#print axioms MarketMath.Pricing.Asymptotics.tendsto_sinh_div
+#print axioms MarketMath.Pricing.LimitProof.integral_finset_sum_finite
+#print axioms MarketMath.Pricing.LimitProof.putLog_continuous
+#print axioms MarketMath.Pricing.LimitProof.putLog_bound
+#print axioms MarketMath.Pricing.LimitProof.integral_logLaw
+#print axioms MarketMath.Pricing.LimitProof.put_value_eq_integral
+#print axioms MarketMath.Pricing.LimitProof.two_weight_sub_one
+#print axioms MarketMath.Pricing.LimitProof.tendsto_imag
+#print axioms MarketMath.Pricing.LimitProof.charFactor_sub_one
+#print axioms MarketMath.Pricing.LimitProof.tendsto_scaled_charFactor
+#print axioms MarketMath.Pricing.LimitProof.littleO_of_tendsto_mul
+#print axioms MarketMath.Pricing.LimitProof.variance_coe
+#print axioms MarketMath.Pricing.LimitProof.tendsto_charFactor_pow
+#print axioms MarketMath.Pricing.LimitProof.eventually_weight_mem
+#print axioms MarketMath.Pricing.LimitProof.law_eventually
+#print axioms MarketMath.Pricing.LimitProof.tendsto_laws
+#print axioms MarketMath.Pricing.LimitProof.crr_put_converges
+#print axioms MarketMath.Pricing.LimitProof.crr_call_converges
+#print axioms MarketMath.Pricing.ClosedForm.pdf_nonneg
+#print axioms MarketMath.Pricing.ClosedForm.exp_mul_pdf
+#print axioms MarketMath.Pricing.ClosedForm.gaussian_Iic_eq
+#print axioms MarketMath.Pricing.ClosedForm.gaussian_Iic_standard
+#print axioms MarketMath.Pricing.ClosedForm.Φ_neg
+#print axioms MarketMath.Pricing.ClosedForm.putLog_eq_indicator
+#print axioms MarketMath.Pricing.ClosedForm.bsPut_gaussian
+#print axioms MarketMath.Pricing.ClosedForm.sqrt_variance
+#print axioms MarketMath.Pricing.ClosedForm.bsPut_closed_form
+#print axioms MarketMath.Pricing.ClosedForm.bsCall_closed_form
+#print axioms MarketMath.Pricing.ClosedForm.crr_call_converges_to_formula
+#print axioms MarketMath.Examples.BlackScholes.grid_weight
+#print axioms MarketMath.Examples.BlackScholes.one_period_call_price
+#print axioms MarketMath.Examples.BlackScholes.one_period_call_replicates
+#print axioms MarketMath.Examples.BlackScholesMarket.hedge_at_start
+#print axioms MarketMath.Examples.BlackScholesMarket.market_realises_the_call_hedge
+#print axioms MarketMath.Examples.BlackScholesMarket.hedger_holds_the_payoff
+#print axioms MarketMath.Examples.BlackScholesMarket.payoff_is_twenty
+#print axioms MarketMath.Examples.BlackScholesSpread.cost_nonneg
+#print axioms MarketMath.Examples.BlackScholesSpread.frictionless_price_fails
+#print axioms MarketMath.Examples.BlackScholesSpread.spread_price_replicates
+
+-- Latency: capture windows, races and the light cone
+#print axioms MarketMath.Time.Latency.captures_iff
+#print axioms MarketMath.Time.Latency.captures_of_faster
+#print axioms MarketMath.Time.Latency.not_captures_of_short
+#print axioms MarketMath.Time.Latency.captures_all_iff
+#print axioms MarketMath.Time.Latency.capturedCount_eq
+#print axioms MarketMath.Time.Latency.capturedCount_antitone
+#print axioms MarketMath.Time.Latency.capturedValue_antitone
+#print axioms MarketMath.Time.Latency.capturedCount_of_long
+#print axioms MarketMath.Time.Latency.race_lost
+#print axioms MarketMath.Time.Latency.delivered_within_window
+#print axioms MarketMath.Time.Causality.light_cone
+#print axioms MarketMath.Time.Causality.machine_latency
+#print axioms MarketMath.Time.Causality.out_of_reach
+#print axioms MarketMath.Time.Causality.bump_out_of_reach
+#print axioms MarketMath.Time.Causality.hedged_profit
+#print axioms MarketMath.Time.Causality.single_leg_loss
+#print axioms MarketMath.Time.Causality.legging_no_guarantee
+#print axioms MarketMath.Time.Causality.timed_out_of_reach
+
+-- Arbitrage: duality certificates and commitment networks
+#print axioms MarketMath.Arbitrage.Duality.value_combine
+#print axioms MarketMath.Arbitrage.Duality.value_pos_of_gain
+#print axioms MarketMath.Arbitrage.Duality.price_certificate
+#print axioms MarketMath.Arbitrage.Duality.bundle_value
+#print axioms MarketMath.Arbitrage.Duality.no_gain_of_price
+#print axioms MarketMath.Arbitrage.Duality.single_sum
+#print axioms MarketMath.Arbitrage.Duality.single_sum_one
+#print axioms MarketMath.Arbitrage.Duality.venue_alternative
+#print axioms MarketMath.Arbitrage.Networks.value_vec
+#print axioms MarketMath.Arbitrage.Networks.potential_certificate
+#print axioms MarketMath.Arbitrage.Networks.combine_walk
+#print axioms MarketMath.Arbitrage.Networks.cycle_net
+#print axioms MarketMath.Arbitrage.Networks.cycle_gain
+#print axioms MarketMath.Arbitrage.Networks.venue_cycle
