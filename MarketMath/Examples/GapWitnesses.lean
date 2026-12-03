@@ -3,9 +3,10 @@ import MarketMath.Markets.US.Nasdaq.Equity4.CoreMinimumQuantityEntry
 
 /-! # Witnesses for the intermarket sweep, novation and Minimum Quantity entry
 
-1. **Intermarket sweep.** In the crossed national market of `CoreClosure` (protected bid
-   10 at venue 0, protected offer 9 at venue 1), venue 2 can trade once both protected
-   quotations are being swept by intermarket sweep orders.
+1. **Intermarket sweep.** In the national market of `CoreClosure` (protected bid 10 at
+   venue 0, protected offer 9 at venue 1), a trade at venue 2 is admitted through the
+   sweep exception alone once both protected quotations are being swept. It is also
+   admitted through the crossed-market exception (`CoreClosure`).
 2. **Novation.** A seller-to-buyer delivery obligation is split into two legs through a
    central counterparty. The settlement layer accepts the split.
 3. **Minimum Quantity entry.** One allocation of an incoming buy against a resting sell
@@ -24,7 +25,7 @@ def sweptNational : Ecosystem ℕ ℕ ℕ ℚ ℕ :=
 theorem sweep_allows_trading_through :
     ∃ next, sweptNational.toVenue.system.step market (.trade 2 3 (39 / 4) 5) () next := by
   obtain ⟨next, step⟩ := universal_would_trade
-  refine ⟨next, step, rfl, trivial, ?_⟩
+  refine ⟨next, step, rfl, trivial, Or.inr ?_⟩
   intro id _ elsewhere isProtected _ _ _ _
   exact Or.inr isProtected
 

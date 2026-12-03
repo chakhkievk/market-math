@@ -81,10 +81,15 @@ theorem universal_would_trade : ∃ next, market.Step (.trade 2 3 (39 / 4) 5) ne
   refine ⟨⟨rfl, rfl, rfl, rfl⟩, by norm_num [State.tradeOf], ?_, ?_, ?_, ?_⟩ <;>
     norm_num [State.tradeOf, market, localBid, localAsk, Order.Accepts]
 
-theorem crossed_national_market_freezes_venue_two (price quantity : ℚ) (next : S) :
-    ¬ national.toVenue.system.step market (.trade 2 3 price quantity) () next :=
-  Ecosystem.crossed_protected_market_freezes national (bidder := 0) (offerer := 1) (bid := 10) (ask := 9)
-    (by simp [market]) (by simp [market]) (by simp [national]) (by simp [national])
-    rfl rfl rfl rfl (by norm_num) rfl rfl rfl rfl (by decide) (by decide) id id
+theorem national_market_is_crossed : national.ProtectedCrossed market 0 1 :=
+  ⟨0, by simp [market], 1, by simp [market], by simp [national], by simp [national], rfl, rfl, rfl, rfl,
+    rfl, rfl, 10, 9, rfl, rfl, by norm_num⟩
+
+/-- Rule 611(b)(4): the crossed national market does not freeze venue two. -/
+theorem crossed_national_market_lets_venue_two_trade :
+    ∃ next, national.toVenue.system.step market (.trade 2 3 (39 / 4) 5) () next := by
+  obtain ⟨next, step⟩ := universal_would_trade
+  exact ⟨next, (Ecosystem.crossed_market_trade_allowed national national_market_is_crossed).mpr
+    ⟨step, rfl, trivial⟩⟩
 
 end MarketMath.Examples.CoreClosure

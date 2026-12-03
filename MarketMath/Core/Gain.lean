@@ -32,9 +32,10 @@ external flows): `GuaranteedLedgerGain holder runs`. Proved:
      round trip loses at least `(ask - bid)·q > 0`;
    * `crossed_book_arbitrage`: against a crossed pair of distinct owners (bid above ask),
      buying at the ask and selling at the bid is a genuine (L)-gain of `(bid - ask)·q`.
-     Such states are exactly the non-quiescent ones (`State.quiescent_iff`). The venue
-     rules that freeze crossed markets (`Ecosystem.crossed_protected_market_freezes`)
-     are what remove this opportunity.
+     Such states are exactly the non-quiescent ones (`State.quiescent_iff`). Venue rules
+     that freeze a crossed book (Nasdaq halts and pauses, `CoreVenue`) remove this
+     opportunity. Across venues, Rule 611(b)(4) does not freeze a crossed national market
+     (`Ecosystem.crossed_market_trade_allowed`).
 5. **Wash trades mark the book** (`wash_trade_at_any_price`, `wash_marks_any_value`). Two
    unlimited opposing orders of one holder trade with each other at any price. The
    ledger is unchanged, but the last trade price becomes that price. Valuing by the last

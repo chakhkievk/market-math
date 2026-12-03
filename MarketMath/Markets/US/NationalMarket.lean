@@ -65,9 +65,11 @@ theorem nasdaq_trade_within_national_quotes {nasdaq : V} {env : AuctionEnvironme
     (sameInstrument : (state.order other).instrument = (state.order buyer).instrument)
     (sameQuote : (state.order other).quote = (state.order buyer).quote)
     {limit : ℚ} (limited : (state.order other).limit = some limit)
+    (notCrossed : ¬ (nationalMarket nasdaq env others venueOf protectedAt isoSweep).ProtectedCrossed state
+      (state.order buyer).instrument (state.order buyer).quote)
     (notSwept : ¬ isoSweep state (.trade buyer seller price quantity) other) :
     ((state.order other).side = .buy → limit ≤ price) ∧ ((state.order other).side = .sell → price ≤ limit) :=
   Ecosystem.trade_within_protected_quotes _ step live elsewhere isProtected sameInstrument sameQuote limited
-    notSwept
+    notCrossed notSwept
 
 end MarketMath.US

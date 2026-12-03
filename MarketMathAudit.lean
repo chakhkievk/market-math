@@ -569,14 +569,16 @@ import MarketMath.Markets.US.NationalMarket
 #print axioms MarketMath.Core.Settlement.settle_preserves_custody_supply
 #print axioms MarketMath.Core.Ecosystem.trade_at_one_venue
 #print axioms MarketMath.Core.Ecosystem.trade_within_protected_quotes
-#print axioms MarketMath.Core.Ecosystem.crossed_protected_market_freezes
+#print axioms MarketMath.Core.Ecosystem.crossed_market_lifts_protection
+#print axioms MarketMath.Core.Ecosystem.crossed_market_trade_allowed
 #print axioms MarketMath.US.nasdaq_trade_obeys_nasdaq
 #print axioms MarketMath.US.nasdaq_trade_within_national_quotes
 #print axioms MarketMath.Examples.CoreClosure.start_on_time
 #print axioms MarketMath.Examples.CoreClosure.timed_delivery_executes
 #print axioms MarketMath.Examples.CoreClosure.settlement_clears
 #print axioms MarketMath.Examples.CoreClosure.universal_would_trade
-#print axioms MarketMath.Examples.CoreClosure.crossed_national_market_freezes_venue_two
+#print axioms MarketMath.Examples.CoreClosure.national_market_is_crossed
+#print axioms MarketMath.Examples.CoreClosure.crossed_national_market_lets_venue_two_trade
 
 -- Closing the gaps
 #print axioms MarketMath.Examples.PolyTimeAgent.step_cons
