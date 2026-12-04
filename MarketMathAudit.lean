@@ -27,6 +27,7 @@ import MarketMath.Examples.BlackScholesSpread
 import MarketMath.Time.Latency
 import MarketMath.Time.Causality
 import MarketMath.Arbitrage.Networks
+import MarketMath.Core.Edge
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -839,3 +840,12 @@ import MarketMath.Arbitrage.Networks
 #print axioms MarketMath.Arbitrage.Networks.cycle_net
 #print axioms MarketMath.Arbitrage.Networks.cycle_gain
 #print axioms MarketMath.Arbitrage.Networks.venue_cycle
+
+-- Edge: what an agent makes the others lose over an interval
+#print axioms MarketMath.Core.edge_eq_gain
+#print axioms MarketMath.Core.hasEdge_iff_ledgerGain
+#print axioms MarketMath.Core.exists_loser
+#print axioms MarketMath.Core.Population.idle_of_idle
+#print axioms MarketMath.Core.Population.idle_edge_zero
+#print axioms MarketMath.Core.Population.supply_conserved_of_no_external
+#print axioms MarketMath.Core.Population.edge_eq_gain_of_no_external
