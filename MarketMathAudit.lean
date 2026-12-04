@@ -28,6 +28,7 @@ import MarketMath.Time.Latency
 import MarketMath.Time.Causality
 import MarketMath.Arbitrage.Networks
 import MarketMath.Core.Edge
+import MarketMath.Core.AlphaBeta
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
@@ -849,3 +850,12 @@ import MarketMath.Core.Edge
 #print axioms MarketMath.Core.Population.idle_edge_zero
 #print axioms MarketMath.Core.Population.supply_conserved_of_no_external
 #print axioms MarketMath.Core.Population.edge_eq_gain_of_no_external
+
+-- Alpha and beta
+#print axioms MarketMath.Core.AlphaBeta.exposure_succ
+#print axioms MarketMath.Core.AlphaBeta.gain_eq_holding
+#print axioms MarketMath.Core.AlphaBeta.gain_eq
+#print axioms MarketMath.Core.AlphaBeta.sum_execution_eq_zero
+#print axioms MarketMath.Core.AlphaBeta.sum_exposure
+#print axioms MarketMath.Core.AlphaBeta.sum_beta
+#print axioms MarketMath.Core.AlphaBeta.sum_timing_eq_zero
