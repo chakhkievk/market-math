@@ -13,11 +13,134 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AXIOM_REPORT = re.compile(
     r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
 )
+LEAN_NAME = r"(?:_root_\.)?[\w]+(?:\.[\w]+)*"
+NAMESPACE_COMMAND = re.compile(rf"^namespace\s+({LEAN_NAME})$")
+SECTION_COMMAND = re.compile(rf"^(?:noncomputable\s+)?section(?:\s+({LEAN_NAME}))?$")
+END_COMMAND = re.compile(rf"^end(?:\s+({LEAN_NAME}))?$")
+THEOREM_COMMAND = re.compile(
+    rf"^(?:@\[[^\]]+\]\s*)*"
+    rf"(?P<modifiers>(?:(?:private|protected)\s+)*)"
+    rf"(?:theorem|lemma)\s+(?P<name>{LEAN_NAME})(?=\s|:|\(|\{{|\[|$)"
+)
+THEOREM_KEYWORD = re.compile(r"\b(?:theorem|lemma)\b")
 
 
 def require(condition, message):
     if not condition:
         raise SystemExit(message)
+
+
+def require_unique(names, description):
+    duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
+    require(not duplicates, f"Duplicate {description}: {', '.join(duplicates)}")
+
+
+def lean_code(source, path):
+    """Mask Lean comments and strings while retaining line boundaries."""
+    code = []
+    index = 0
+    comment_depth = 0
+    in_string = False
+    escaped = False
+    while index < len(source):
+        if comment_depth:
+            if source.startswith("/-", index):
+                comment_depth += 1
+                code.extend("  ")
+                index += 2
+            elif source.startswith("-/", index):
+                comment_depth -= 1
+                code.extend("  ")
+                index += 2
+            else:
+                code.append("\n" if source[index] == "\n" else " ")
+                index += 1
+        elif in_string:
+            character = source[index]
+            code.append("\n" if character == "\n" else " ")
+            index += 1
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                in_string = False
+        elif source.startswith("--", index):
+            while index < len(source) and source[index] != "\n":
+                code.append(" ")
+                index += 1
+        elif source.startswith("/-", index):
+            comment_depth = 1
+            code.extend("  ")
+            index += 2
+        elif source[index] == '"':
+            in_string = True
+            code.append(" ")
+            index += 1
+        else:
+            code.append(source[index])
+            index += 1
+    require(comment_depth == 0, f"Unterminated block comment in {path}")
+    return "".join(code)
+
+
+def project_theorems(source, path):
+    """Return canonical public theorem and lemma names from one project source file."""
+    namespace = ()
+    scopes = []
+    declarations = []
+    for line_number, raw_line in enumerate(lean_code(source, path).splitlines(), start=1):
+        line = raw_line.strip()
+        if not line:
+            continue
+
+        namespace_match = NAMESPACE_COMMAND.fullmatch(line)
+        if namespace_match:
+            label = namespace_match.group(1)
+            scopes.append(("namespace", label, namespace))
+            if label.startswith("_root_."):
+                namespace = tuple(label.removeprefix("_root_.").split("."))
+            else:
+                namespace += tuple(label.split("."))
+            continue
+        require(not re.match(r"^namespace\b", line),
+                f"Unsupported namespace syntax in {path}:{line_number}")
+
+        section_match = SECTION_COMMAND.fullmatch(line)
+        if section_match:
+            scopes.append(("section", section_match.group(1), namespace))
+            continue
+        require(not re.match(r"^(?:noncomputable\s+)?section\b", line),
+                f"Unsupported section syntax in {path}:{line_number}")
+
+        end_match = END_COMMAND.fullmatch(line)
+        if end_match:
+            require(scopes, f"Unmatched end in {path}:{line_number}")
+            _, label, previous_namespace = scopes.pop()
+            closing_label = end_match.group(1)
+            require(closing_label is None or closing_label == label,
+                    f"Mismatched end in {path}:{line_number}")
+            namespace = previous_namespace
+            continue
+        require(not re.match(r"^end\b", line),
+                f"Unsupported end syntax in {path}:{line_number}")
+
+        theorem_match = THEOREM_COMMAND.match(line)
+        if theorem_match:
+            modifiers = theorem_match.group("modifiers").split()
+            if "private" in modifiers:
+                continue
+            name = theorem_match.group("name")
+            if name.startswith("_root_."):
+                declarations.append(name.removeprefix("_root_."))
+            else:
+                declarations.append(".".join((*namespace, name)))
+            continue
+        require(not THEOREM_KEYWORD.search(line),
+                f"Unsupported theorem syntax in {path}:{line_number}")
+
+    require(not scopes, f"Unclosed namespace or section in {path}")
+    return declarations
 
 
 def read_records(path, field):
@@ -86,18 +209,23 @@ def verify_pins():
 
 
 def audit_proofs(rules):
-    audit = (ROOT / "MarketMathAudit.lean").read_text(encoding="utf-8")
-    expected = re.findall(r"^#print axioms ([\w.]+)$", audit, flags=re.MULTILINE)
-    declared = Counter()
-    for path in (ROOT / "MarketMath").rglob("*.lean"):
+    audit_source = (ROOT / "MarketMathAudit.lean").read_text(encoding="utf-8")
+    audit = lean_code(audit_source, Path("MarketMathAudit.lean"))
+    expected = re.findall(r"^\s*#print axioms ([\w.]+)\s*$", audit, flags=re.MULTILINE)
+    require_unique(expected, "explicit axiom targets")
+    declared = []
+    for path in sorted((ROOT / "MarketMath").rglob("*.lean")):
         source = path.read_text(encoding="utf-8")
         require(not re.search(r"^\s*(?:(?:private|protected)\s+)*(?:axiom|unsafe|partial)\b",
                               source, flags=re.MULTILINE),
                 f"Found a forbidden declaration keyword in {path.relative_to(ROOT)}")
-        theorem_names = re.findall(r"^theorem ([\w.]+)", source, flags=re.MULTILINE)
-        declared.update(name.rsplit(".", 1)[-1] for name in theorem_names)
-    require(declared == Counter(name.rsplit(".", 1)[-1] for name in expected),
-            "Project theorem names and explicit axiom checks must agree")
+        declared.extend(project_theorems(source, path.relative_to(ROOT)))
+    require_unique(declared, "project theorem declarations")
+    missing = sorted(set(declared) - set(expected))
+    unexpected = sorted(set(expected) - set(declared))
+    require(not missing and not unexpected,
+            f"Project theorems and explicit axiom checks must agree exactly; "
+            f"missing checks: {missing}; unexpected checks: {unexpected}")
 
     recorded_proofs = {name for rule in rules.values() for name in rule["auditedTheorems"]}
     require(recorded_proofs <= set(expected), "Registry references unaudited theorems")
@@ -107,13 +235,16 @@ def audit_proofs(rules):
 
     result = subprocess.run(
         ["lake", "env", "lean", "--stdin"],
-        cwd=ROOT, input=audit + "\n" + "\n".join(f"#check {name}" for name in references) + "\n",
+        cwd=ROOT,
+        input=audit_source + "\n" + "\n".join(f"#check {name}" for name in references) + "\n",
         encoding="utf-8", capture_output=True, check=False,
     )
     log = result.stdout + result.stderr
     require(result.returncode == 0, log)
     reports = AXIOM_REPORT.findall(log)
-    require(Counter(name for name, _ in reports) == Counter(expected),
+    reported = [name for name, _ in reports]
+    require_unique(reported, "axiom reports")
+    require(set(reported) == set(expected),
             f"Missing or unexpected axiom reports:\n{log}")
     used = set()
     for name, report in reports:
