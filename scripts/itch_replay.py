@@ -31,6 +31,7 @@ LEN = {
     b'P': 44,
     b'Q': 40,
     b'B': 19,
+    b'I': 50,
 }
 
 
@@ -187,17 +188,20 @@ def replay_file(input_path, budget):
     fail = collections.Counter()
     first_fail = {}
     count = collections.Counter()
-    noii = {c: collections.defaultdict(int) for c in 'OCHA'}
+    noii = {c: collections.defaultdict(set) for c in 'OCHA'}
     noii_syms = {c: set() for c in 'OCHA'}
+    noii_duplicates = {c: collections.Counter() for c in 'OCHA'}
     crosses = collections.Counter()
     seq = 0
+    truncation = None
 
     def bad(kind, info):
         budget.note_key(fail, kind)
         fail[kind] += 1
         budget.note_key(first_fail, kind)
         if kind not in first_fail:
-            first_fail[kind] = (seq, info)
+            # A subsequent reduction can mutate the live order in info.
+            first_fail[kind] = str((seq, info))
 
     def reserve_entry(container, maximum, limit_name, key):
         if key not in container and len(container) >= maximum:
@@ -221,7 +225,13 @@ def replay_file(input_path, budget):
                 budget.reserve_decompressed(2)
                 header = feed.read(2)
                 budget.add_decompressed(len(header), compressed.bytes_read)
-                if len(header) < 2:
+                if not header:
+                    break
+                if len(header) != 2:
+                    truncation = {
+                        'part': 'length-prefix', 'expected': 2, 'actual': len(header),
+                    }
+                    bad('truncated-frame', truncation)
                     break
                 if seq >= limits.max_messages:
                     raise ResourceLimitExceeded(
@@ -232,17 +242,24 @@ def replay_file(input_path, budget):
                 budget.reserve_decompressed(length)
                 message = feed.read(length)
                 budget.add_decompressed(len(message), compressed.bytes_read)
+                if len(message) != length:
+                    truncation = {
+                        'part': 'payload', 'expected': length, 'actual': len(message),
+                    }
+                    bad('truncated-frame', truncation)
+                    break
                 seq += 1
 
                 message_type = message[:1]
                 budget.note_key(count, message_type)
                 count[message_type] += 1
-                locate = u(message, 1, 2)
+                if message_type not in LEN:
+                    continue
+                if len(message) != LEN[message_type]:
+                    bad('malformed-' + message_type.decode(), len(message))
+                    continue
 
                 if message_type == b'I':
-                    if len(message) != 50:
-                        bad('malformed-I', len(message))
-                        continue
                     cross_type = chr(message[48])
                     if cross_type not in noii:
                         bad('cross-type', cross_type)
@@ -251,15 +268,19 @@ def replay_file(input_path, budget):
                     symbol = message[28:36]
                     budget.note_key(noii[cross_type], second)
                     budget.note_key(noii_syms[cross_type], symbol)
-                    noii[cross_type][second] += 1
+                    seen = noii[cross_type][second]
+                    if symbol in seen:
+                        duplicates = noii_duplicates[cross_type]
+                        budget.note_key(duplicates, second)
+                        duplicates[second] += 1
+                        continue
+                    # Bound the product of seconds and symbols as well as each axis.
+                    budget.note_key(seen, symbol)
+                    seen.add(symbol)
                     noii_syms[cross_type].add(symbol)
                     continue
-                if message_type not in LEN:
-                    continue
-                if len(message) != LEN[message_type]:
-                    bad('malformed-' + message_type.decode(), len(message))
-                    continue
 
+                locate = u(message, 1, 2)
                 if message_type == b'R':
                     symbol = sym(message[11:19])
                     locate_ok = dirsym.get(locate, symbol) == symbol
@@ -363,10 +384,11 @@ def replay_file(input_path, budget):
 
     budget.check_elapsed()
     result = {
+        'framingComplete': truncation is None,
         'messages': seq,
         'types': {key.decode(): value for key, value in count.items()},
         'failures': dict(fail),
-        'firstFailures': {key: str(value) for key, value in first_fail.items()},
+        'firstFailures': first_fail,
         'liveAtEnd': len(live),
         'retired': len(retired),
         'directory': len(dirsym),
@@ -376,20 +398,22 @@ def replay_file(input_path, budget):
             if value > 50
         },
     }
+    if truncation is not None:
+        result['truncation'] = truncation
     for cross_type in 'OCA':
-        total = len(noii_syms[cross_type])
+        expected = noii_syms[cross_type]
+        full = []
+        partial = []
+        for second, seen in sorted(noii[cross_type].items()):
+            if seen == expected:
+                full.append(second)
+            else:
+                partial.append((second, len(seen)))
         result['noii_' + cross_type] = {
-            'symbols': total,
-            'full': [
-                second
-                for second in sorted(noii[cross_type])
-                if noii[cross_type][second] == total
-            ],
-            'partial': [
-                (second, noii[cross_type][second])
-                for second in sorted(noii[cross_type])
-                if noii[cross_type][second] != total
-            ],
+            'symbols': len(expected),
+            'full': full,
+            'partial': partial,
+            'duplicates': sorted(noii_duplicates[cross_type].items()),
         }
     budget.check_elapsed()
     return result
@@ -480,6 +504,7 @@ def parse_args(argv):
     parser.add_argument(
         '--max-aggregation-keys', type=positive_int,
         default=DEFAULT_LIMITS.max_aggregation_keys,
+        help='total retained keys, including each distinct NOII (cross type, second, symbol)',
     )
     parser.add_argument(
         '--max-report-bytes', type=positive_int,
@@ -546,7 +571,7 @@ def main(argv=None):
             noii_result['full'][-2:],
             noii_result['partial'][:6],
         )
-    return 0
+    return 0 if result['framingComplete'] else 1
 
 
 if __name__ == '__main__':
