@@ -1,3 +1,4 @@
+import Lean.Util.CollectAxioms
 import MarketMath.Examples.MinimumQuantity
 import MarketMath.Examples.Core
 import MarketMath.Markets.US.Nasdaq.Equity4.CoreBridge
@@ -29,6 +30,37 @@ import MarketMath.Time.Causality
 import MarketMath.Arbitrage.Networks
 import MarketMath.Core.Edge
 import MarketMath.Core.AlphaBeta
+
+open Lean Elab Command
+
+private def isProjectDeclaration (env : Environment) (name : Name) : Bool :=
+  match env.getModuleIdxFor? name with
+  | some moduleIdx => env.header.moduleNames[moduleIdx.toNat]!.getRoot == `MarketMath
+  | none => false
+
+private def isAllowedAxiom (name : Name) : Bool :=
+  name == ``propext || name == ``Classical.choice || name == ``Quot.sound
+
+private def auditProjectDeclarations : CommandElabM Nat := do
+  let env ← getEnv
+  let mut checked := 0
+  for (name, info) in env.constants.toList do
+    if isProjectDeclaration env name then
+      if info.isUnsafe then
+        throwError m!"Unsafe project declaration: {name}"
+      match info with
+      | .axiomInfo _ =>
+          throwError m!"Project axiom declaration: {name}"
+      | _ =>
+          for axiom in (Lean.collectAxioms env name).toList do
+            if !isAllowedAxiom axiom then
+              throwError m!"Project declaration {name} depends on unexpected axiom {axiom}"
+      checked := checked + 1
+  return checked
+
+run_cmd do
+  let checked ← auditProjectDeclarations
+  logInfo m!"Audited {checked} compiled project declarations."
 
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.display_mark_forces_ioc
 #print axioms MarketMath.Nasdaq.Equity4.MinimumQuantity.admitted_midp_meets_original_quantity_minimum
