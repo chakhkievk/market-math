@@ -10,7 +10,7 @@ crosses = collections.Counter(); seq = 0
 def sym(b): return b.rstrip(b' ')
 def bad(kind, info):
     fail[kind] += 1
-    if kind not in first_fail: first_fail[kind] = (seq, info)
+    if kind not in first_fail: first_fail[kind] = str((seq, info))
 def u(m,o,w): return int.from_bytes(m[o:o+w],'big')
 f = gzip.open(sys.argv[1], 'rb', compresslevel=1)
 buf = b''
@@ -58,7 +58,7 @@ while True:
         if dirsym.get(loc) != sym(m[19:27]): bad('cross-symbol', loc); continue
         crosses[(chr(m[39]), u(m,5,6)//NS)] += 1
 res = {"messages": seq, "types": {k.decode(): v for k, v in count.items()}, "failures": dict(fail),
-       "firstFailures": {k: str(v) for k, v in first_fail.items()}, "liveAtEnd": len(live), "retired": len(retired),
+       "firstFailures": dict(first_fail), "liveAtEnd": len(live), "retired": len(retired),
        "directory": len(dirsym),
        "crossSeconds": {f"{k[0]}@{k[1]}": v for k, v in sorted(crosses.items()) if v > 50}}
 for c in 'OCA':
