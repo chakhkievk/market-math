@@ -2,10 +2,11 @@
 # replaying a full TotalView-ITCH 5.0 day; also tallies NOII cycles.
 import gzip, sys, collections, struct, json
 NS = 10**9
-LEN = {b'R':39,b'A':36,b'F':40,b'E':31,b'C':36,b'X':23,b'D':19,b'U':35,b'P':44,b'Q':40,b'B':19}
+LEN = {b'R':39,b'A':36,b'F':40,b'E':31,b'C':36,b'X':23,b'D':19,b'U':35,b'P':44,b'Q':40,b'B':19,b'I':50}
 dirsym = {}; locof = {}; live = {}; retired = set()
 fail = collections.Counter(); first_fail = {}; count = collections.Counter()
-noii = {c: collections.defaultdict(int) for c in 'OCHA'}; noii_syms = {c:set() for c in 'OCHA'}
+noii = {c: collections.defaultdict(set) for c in 'OCHA'}; noii_syms = {c:set() for c in 'OCHA'}
+noii_duplicates = {c: collections.Counter() for c in 'OCHA'}
 crosses = collections.Counter(); seq = 0
 def sym(b): return b.rstrip(b' ')
 def bad(kind, info):
@@ -22,10 +23,12 @@ while True:
     (ln,) = struct.unpack('>H', h); m = f.read(ln); seq += 1
     t = m[:1]; count[t] += 1
     loc = u(m,1,2)
-    if t == b'I':
-        c = chr(m[48]); noii[c][u(m,5,6)//NS] += 1; noii_syms[c].add(m[28:36]); continue
     if t not in LEN: continue
     if len(m) != LEN[t]: bad('malformed-'+t.decode(), len(m)); continue
+    if t == b'I':
+        c = chr(m[48]); second = u(m,5,6)//NS; stock = m[28:36]
+        if stock in noii[c][second]: noii_duplicates[c][second] += 1
+        noii[c][second].add(stock); noii_syms[c].add(stock); continue
     if t == b'R':
         s = sym(m[11:19])
         okL = dirsym.get(loc, s) == s; okS = locof.get(s, loc) == loc
@@ -63,8 +66,9 @@ res = {"messages": seq, "types": {k.decode(): v for k, v in count.items()}, "fai
        "crossSeconds": {f"{k[0]}@{k[1]}": v for k, v in sorted(crosses.items()) if v > 50}}
 for c in 'OCA':
     total = len(noii_syms[c])
-    res["noii_"+c] = {"symbols": total, "full": [s for s in sorted(noii[c]) if noii[c][s] == total],
-                      "partial": [(s, noii[c][s]) for s in sorted(noii[c]) if noii[c][s] != total]}
+    res["noii_"+c] = {"symbols": total, "full": [s for s in sorted(noii[c]) if noii[c][s] == noii_syms[c]],
+                      "partial": [(s, len(noii[c][s])) for s in sorted(noii[c]) if noii[c][s] != noii_syms[c]],
+                      "duplicates": [(s, noii_duplicates[c][s]) for s in sorted(noii_duplicates[c])]}
 json.dump(res, open(sys.argv[2], 'w'), indent=1)
 print(json.dumps({k: v for k, v in res.items() if not k.startswith('noii')}, indent=1))
 for c in 'OCA': print(c, res["noii_"+c]["symbols"], len(res["noii_"+c]["full"]), res["noii_"+c]["full"][:2], res["noii_"+c]["full"][-2:], res["noii_"+c]["partial"][:6])
