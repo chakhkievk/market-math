@@ -10,8 +10,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+LEAN_NAME = r"(?!\d)\w+(?:\.(?!\d)\w+)*"
+IMPORT_LINE = re.compile(rf"import ({LEAN_NAME})")
+AXIOM_LINE = re.compile(rf"#print axioms ({LEAN_NAME})")
 AXIOM_REPORT = re.compile(
-    r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
+    rf"^'({LEAN_NAME})' "
+    r"(?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$",
+    flags=re.MULTILINE,
 )
 
 
@@ -85,9 +90,37 @@ def verify_pins():
             "Expected an exact Lean version")
 
 
+def parse_audit_manifest(audit):
+    imports = []
+    targets = []
+    saw_target = False
+    for line_number, raw_line in enumerate(audit.splitlines(), start=1):
+        line = raw_line.strip()
+        if not line or line.startswith("--"):
+            continue
+        if match := IMPORT_LINE.fullmatch(line):
+            require(not saw_target, f"Import after axiom target on line {line_number}")
+            imports.append(match.group(1))
+        elif match := AXIOM_LINE.fullmatch(line):
+            saw_target = True
+            targets.append(match.group(1))
+        else:
+            require(False, f"Unsupported audit manifest syntax on line {line_number}: {line}")
+    require(imports, "Audit manifest must import at least one module")
+    require(targets, "Audit manifest must name at least one axiom target")
+    return imports, targets
+
+
+def build_audit_program(imports, targets, references):
+    lines = [*(f"import {name}" for name in imports), "",
+             *(f"#print axioms {name}" for name in targets), "",
+             *(f"#check {name}" for name in references)]
+    return "\n".join(lines) + "\n"
+
+
 def audit_proofs(rules):
     audit = (ROOT / "MarketMathAudit.lean").read_text(encoding="utf-8")
-    expected = re.findall(r"^#print axioms ([\w.]+)$", audit, flags=re.MULTILINE)
+    imports, expected = parse_audit_manifest(audit)
     declared = Counter()
     for path in (ROOT / "MarketMath").rglob("*.lean"):
         source = path.read_text(encoding="utf-8")
@@ -103,11 +136,11 @@ def audit_proofs(rules):
     require(recorded_proofs <= set(expected), "Registry references unaudited theorems")
     references = sorted({name for rule in rules.values() for name in rule["leanDeclarations"]})
     for name in references:
-        require(re.fullmatch(r"[\w.]+", name), f"Invalid Lean name: {name}")
+        require(re.fullmatch(LEAN_NAME, name), f"Invalid Lean name: {name}")
 
     result = subprocess.run(
         ["lake", "env", "lean", "--stdin"],
-        cwd=ROOT, input=audit + "\n" + "\n".join(f"#check {name}" for name in references) + "\n",
+        cwd=ROOT, input=build_audit_program(imports, expected, references),
         encoding="utf-8", capture_output=True, check=False,
     )
     log = result.stdout + result.stderr
