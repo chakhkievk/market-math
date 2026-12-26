@@ -6,7 +6,7 @@ LEN = {b'R':39,b'A':36,b'F':40,b'E':31,b'C':36,b'X':23,b'D':19,b'U':35,b'P':44,b
 dirsym = {}; locof = {}; live = {}; retired = set()
 fail = collections.Counter(); first_fail = {}; count = collections.Counter()
 noii = {c: collections.defaultdict(int) for c in 'OCHA'}; noii_syms = {c:set() for c in 'OCHA'}
-crosses = collections.Counter(); seq = 0
+crosses = collections.Counter(); seq = 0; truncation = None
 def sym(b): return b.rstrip(b' ')
 def bad(kind, info):
     fail[kind] += 1
@@ -18,8 +18,15 @@ import io
 f = io.BufferedReader(f, buffer_size=1<<24)
 while True:
     h = f.read(2)
-    if len(h) < 2: break
-    (ln,) = struct.unpack('>H', h); m = f.read(ln); seq += 1
+    if len(h) == 0: break
+    if len(h) != 2:
+        truncation = {"part": "length-prefix", "expected": 2, "actual": len(h)}
+        bad('truncated-frame', truncation); break
+    (ln,) = struct.unpack('>H', h); m = f.read(ln)
+    if len(m) != ln:
+        truncation = {"part": "payload", "expected": ln, "actual": len(m)}
+        bad('truncated-frame', truncation); break
+    seq += 1
     t = m[:1]; count[t] += 1
     loc = u(m,1,2)
     if t == b'I':
@@ -57,10 +64,12 @@ while True:
     elif t == b'Q':
         if dirsym.get(loc) != sym(m[19:27]): bad('cross-symbol', loc); continue
         crosses[(chr(m[39]), u(m,5,6)//NS)] += 1
-res = {"messages": seq, "types": {k.decode(): v for k, v in count.items()}, "failures": dict(fail),
+res = {"framingComplete": truncation is None, "messages": seq,
+       "types": {k.decode(): v for k, v in count.items()}, "failures": dict(fail),
        "firstFailures": {k: str(v) for k, v in first_fail.items()}, "liveAtEnd": len(live), "retired": len(retired),
        "directory": len(dirsym),
        "crossSeconds": {f"{k[0]}@{k[1]}": v for k, v in sorted(crosses.items()) if v > 50}}
+if truncation is not None: res["truncation"] = truncation
 for c in 'OCA':
     total = len(noii_syms[c])
     res["noii_"+c] = {"symbols": total, "full": [s for s in sorted(noii[c]) if noii[c][s] == total],
@@ -68,3 +77,4 @@ for c in 'OCA':
 json.dump(res, open(sys.argv[2], 'w'), indent=1)
 print(json.dumps({k: v for k, v in res.items() if not k.startswith('noii')}, indent=1))
 for c in 'OCA': print(c, res["noii_"+c]["symbols"], len(res["noii_"+c]["full"]), res["noii_"+c]["full"][:2], res["noii_"+c]["full"][-2:], res["noii_"+c]["partial"][:6])
+if truncation is not None: sys.exit(1)
