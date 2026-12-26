@@ -427,6 +427,8 @@ run_cmd do
 #print axioms MarketMath.Core.CallBook.volume_nonneg
 #print axioms MarketMath.Core.CallBook.volume_le_at_sell_limit
 #print axioms MarketMath.Core.CallBook.volume_max_at_sell_limit
+#print axioms MarketMath.Core.Positions.total_single
+#print axioms MarketMath.Core.Positions.supply_apply
 #print axioms MarketMath.Core.Positions.mem_balanced
 #print axioms MarketMath.Core.Positions.supply_after
 #print axioms MarketMath.Core.Positions.supply_preserved_iff
@@ -440,6 +442,7 @@ run_cmd do
 #print axioms MarketMath.Core.State.wellFormed_reaches
 #print axioms MarketMath.Core.State.quiescent_iff
 #print axioms MarketMath.Core.State.quiescent_spread
+#print axioms MarketMath.Core.Side.opposite_opposite
 #print axioms MarketMath.Core.Order.BetterPrice.irrefl
 #print axioms MarketMath.Core.Order.BetterPrice.trans
 #print axioms MarketMath.Core.Order.exists_common_price_iff_crosses
