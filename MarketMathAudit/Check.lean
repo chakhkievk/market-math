@@ -1,0 +1,4 @@
+import MarketMathAudit
+import MarketMathAudit.Declarations
+
+run_cmd MarketMathAudit.auditProjectDeclarations

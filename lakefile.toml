@@ -16,3 +16,4 @@ name = "MarketMath"
 
 [[lean_lib]]
 name = "MarketMathAudit"
+globs = ["MarketMathAudit", "MarketMathAudit.Check"]
